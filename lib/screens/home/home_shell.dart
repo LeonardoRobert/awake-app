@@ -1,22 +1,18 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/erro_amigavel.dart';
-import '../../core/theme/app_theme.dart';
+import '../../core/ui/ui.dart';
 import '../../providers/auth_provider.dart';
+import '../avisos/avisos_screen.dart';
 import '../calendar/calendar_screen.dart';
-import '../financeiro/financeiro_screen.dart';
-import '../home/inicio_screen.dart';
-import '../pages/nossos_conteudos_screen.dart';
-import '../metas/metas_screen.dart';
-import '../profile/profile_screen.dart';
-import '../volunteering/shifts_screen.dart';
+import '../explorar/explorar_screen.dart';
+import '../oracao/oracao_screen.dart';
+import 'inicio_screen.dart';
 
-/// Estrutura principal do app com navegacao por abas.
-///
-/// Quem pertence ao Awake (mesmo que tambem pertenca a outro
-/// ministerio) usa a navegacao Awake de 5 abas. Quem NAO pertence ao
-/// Awake (so Homens e/ou Mulheres) usa a navegacao Shallom, de 4 abas
-/// (sem Escala/Metas/QR, que sao coisas exclusivas do Awake).
+/// Estrutura principal: tab bar inferior fixa com 5 abas, igual pra
+/// todo mundo (a navegacao separada Awake/Shallom acabou no redesign).
+/// O Perfil abre pelo avatar no header de cada aba.
 class HomeShell extends ConsumerStatefulWidget {
   const HomeShell({super.key});
 
@@ -24,208 +20,214 @@ class HomeShell extends ConsumerStatefulWidget {
   ConsumerState<HomeShell> createState() => _HomeShellState();
 }
 
-class _HomeShellState extends ConsumerState<HomeShell> {
-  int _currentIndex = 0;
+class _AbaInfo {
+  final IconData icone;
+  final IconData iconeAtivo;
+  final String rotulo;
+  const _AbaInfo(this.icone, this.iconeAtivo, this.rotulo);
+}
+
+const _abas = [
+  _AbaInfo(Icones.inicio, Icones.inicioAtivo, 'Início'),
+  _AbaInfo(Icones.explorar, Icones.explorarAtivo, 'Explorar'),
+  _AbaInfo(Icones.agenda, Icones.agendaAtivo, 'Agenda'),
+  _AbaInfo(Icones.avisos, Icones.avisosAtivo, 'Avisos'),
+  _AbaInfo(Icones.oracao, Icones.oracaoAtivo, 'Oração'),
+];
+
+class _HomeShellState extends ConsumerState<HomeShell> with SingleTickerProviderStateMixin {
+  int _indice = 0;
   bool _tourMostrado = false;
+  late final AnimationController _fade =
+      AnimationController(vsync: this, duration: const Duration(milliseconds: 220), value: 1);
 
-  void _mostrarTourSeNecessario(bool ehAwake) {
+  static const _telas = [
+    InicioScreen(),
+    ExplorarScreen(),
+    CalendarScreen(),
+    AvisosScreen(),
+    OracaoScreen(),
+  ];
+
+  @override
+  void dispose() {
+    _fade.dispose();
+    super.dispose();
+  }
+
+  void _trocarAba(int i) {
+    if (i == _indice) return;
+    HapticFeedback.selectionClick();
+    setState(() => _indice = i);
+    _fade.forward(from: 0.4);
+  }
+
+  void _mostrarTourSeNecessario() {
     if (_tourMostrado) return;
-    final profile = ref.read(currentProfileProvider).value;
-    if (profile == null || profile.tourVisto) return;
-
+    final perfil = ref.read(currentProfileProvider).value;
+    if (perfil == null || perfil.tourVisto) return;
     _tourMostrado = true;
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) _abrirTour(ehAwake);
+      if (mounted) _abrirTour();
     });
   }
 
-  Future<void> _abrirTour(bool ehAwake) async {
-    await showDialog(
-      context: context,
-      barrierDismissible: false,
-      builder: (dialogContext) => AlertDialog(
-        title: Text('Bem-vindo(a)! ${ehAwake ? "🔥" : ""}'),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: ehAwake
-              ? const [
-                  _ItemTour(icon: Icons.home_outlined, texto: 'Início — seus próximos eventos da semana, prontos pra compartilhar.'),
-                  _ItemTour(icon: Icons.calendar_month, texto: 'Calendário — veja os próximos eventos e a programação da semana.'),
-                  _ItemTour(icon: Icons.volunteer_activism, texto: 'Escala — inscreva-se para servir nos horários disponíveis.'),
-                  _ItemTour(icon: Icons.emoji_events, texto: 'Metas — acompanhe sua constância e seus troféus.'),
-                  _ItemTour(icon: Icons.person, texto: 'Perfil — seus dados e treinamentos.'),
-                  _ItemTour(icon: Icons.qr_code, texto: 'O ícone no topo da tela é seu QR Code (ou, se você for líder, a câmera de check-in).'),
-                ]
-              : const [
-                  _ItemTour(icon: Icons.home_outlined, texto: 'Início — seus próximos eventos da semana, prontos pra compartilhar.'),
-                  _ItemTour(icon: Icons.calendar_month, texto: 'Calendário — veja os próximos eventos e a programação da semana.'),
-                  _ItemTour(icon: Icons.volunteer_activism, texto: 'Contribua — dízimos, ofertas e como ajudar.'),
-                  _ItemTour(icon: Icons.person, texto: 'Perfil — seus dados e treinamentos.'),
-                ],
-        ),
-        actions: [
-          FilledButton(
-            onPressed: () => Navigator.of(dialogContext).pop(),
-            child: const Text('Entendi!'),
-          ),
+  Future<void> _abrirTour() async {
+    await mostrarFolha(
+      context,
+      builder: (ctx) => ConteudoFolha(
+        titulo: 'Bem-vindo(a) à Shallom',
+        children: [
+          const _ItemTour(icone: Icones.inicio, texto: 'Início: o versículo do dia e o que tem hoje na igreja.'),
+          const _ItemTour(icone: Icones.explorar, texto: 'Explorar: os cultos no YouTube e suas anotações.'),
+          const _ItemTour(icone: Icones.agenda, texto: 'Agenda: a programação da semana e os eventos especiais.'),
+          const _ItemTour(icone: Icones.avisos, texto: 'Avisos: recados da igreja e dos seus ministérios.'),
+          const _ItemTour(icone: Icones.oracao, texto: 'Oração: pedidos de oração e testemunhos.'),
+          const _ItemTour(icone: Icones.pessoa, texto: 'Toque na sua foto, no alto da tela, para abrir o seu perfil.'),
+          const SizedBox(height: Espaco.xs),
+          FilledButton(onPressed: () => Navigator.of(ctx).pop(), child: const Text('Começar')),
         ],
       ),
     );
-
-    await ref.read(authServiceProvider).marcarTourVisto();
-    ref.invalidate(currentProfileProvider);
+    try {
+      await ref.read(authServiceProvider).marcarTourVisto();
+      ref.invalidate(currentProfileProvider);
+    } catch (_) {/* nao critico */}
   }
 
   @override
   Widget build(BuildContext context) {
-    final profileAsync = ref.watch(currentProfileProvider);
+    final perfilAsync = ref.watch(currentProfileProvider);
     // Mantem a subscription do Realtime viva durante toda a sessao --
     // ver o comentario em profileRealtimeProvider (auth_provider.dart).
     ref.watch(profileRealtimeProvider);
 
-    return profileAsync.when(
-      loading: () => const Scaffold(body: Center(child: CircularProgressIndicator())),
-      error: (err, _) => Scaffold(
-        body: Center(child: Text('Erro ao carregar perfil: ${mensagemDeErroAmigavel(err)}')),
+    if (perfilAsync.hasError && !perfilAsync.hasValue) {
+      return Scaffold(
+        body: Center(
+          child: EstadoErro(
+            mensagem: mensagemDeErroAmigavel(perfilAsync.error!),
+            onTentarDeNovo: () => ref.invalidate(currentProfileProvider),
+          ),
+        ),
+      );
+    }
+    if (perfilAsync.hasValue) _mostrarTourSeNecessario();
+
+    return Scaffold(
+      body: FadeTransition(
+        opacity: CurvedAnimation(parent: _fade, curve: Curves.easeOut),
+        child: IndexedStack(index: _indice, children: _telas),
       ),
-      data: (profile) {
-        final ehAwake = profile?.pertenceAwake ?? true;
-        _mostrarTourSeNecessario(ehAwake);
+      bottomNavigationBar: _BarraAbas(indice: _indice, onSelecionar: _trocarAba),
+    );
+  }
+}
 
-        final screens = ehAwake
-            ? const [
-                InicioScreen(),
-                CalendarScreen(),
-                ShiftsScreen(),
-                MetasScreen(),
-                ProfileScreen(),
-              ]
-            : const [
-                InicioScreen(),
-                CalendarScreen(),
-                NossosConteudosScreen(),
-                FinanceiroScreen(),
-                ProfileScreen(),
-              ];
+class _BarraAbas extends StatelessWidget {
+  final int indice;
+  final ValueChanged<int> onSelecionar;
+  const _BarraAbas({required this.indice, required this.onSelecionar});
 
-        final itensAwake = [
-          (Icons.home_outlined, 'Início'),
-          (Icons.calendar_month, 'Calendário'),
-          (Icons.volunteer_activism, 'Escala'),
-          (Icons.emoji_events, 'Metas'),
-          (Icons.person, 'Perfil'),
-        ];
-        final itensShallom = [
-          (Icons.home_outlined, 'Início'),
-          (Icons.calendar_month, 'Calendário'),
-          (Icons.ondemand_video_outlined, 'Conteúdos'),
-          (Icons.attach_money, 'Contribua'),
-          (Icons.person, 'Perfil'),
-        ];
-        final itens = ehAwake ? itensAwake : itensShallom;
-        final corFundo = ehAwake ? AwakeColors.navy : ShallomColors.azul;
-        // No Awake, o item selecionado fica amarelo sobre fundo navy.
-        // Na Shallom, o fundo ja e o azul -- entao o selecionado vira
-        // navy solido (bem mais forte que o azul de fundo), e o resto
-        // fica branco, do mesmo jeito que aparece no material da marca.
-        final corSelecionada = ehAwake ? AwakeColors.yellow : AwakeColors.navy;
-        final corNaoSelecionada = AwakeColors.offWhite;
+  @override
+  Widget build(BuildContext context) {
+    final c = context.cores;
+    return Container(
+      decoration: BoxDecoration(
+        color: c.superficie,
+        border: Border(top: BorderSide(color: c.borda)),
+      ),
+      child: SafeArea(
+        top: false,
+        child: SizedBox(
+          height: 64,
+          child: Row(
+            children: [
+              for (var i = 0; i < _abas.length; i++)
+                Expanded(
+                  child: _ItemAba(
+                    info: _abas[i],
+                    ativo: i == indice,
+                    onTap: () => onSelecionar(i),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
 
-        return Scaffold(
-          body: IndexedStack(index: _currentIndex, children: screens),
-          bottomNavigationBar: ColoredBox(
-            color: corFundo,
-            child: SafeArea(
-              top: false,
-              child: SizedBox(
-                height: 62,
-                child: Row(
-                  children: List.generate(itens.length, (index) {
-                    final (icon, label) = itens[index];
-                    return Expanded(
-                      child: _NavItem(
-                        icon: icon,
-                        label: label,
-                        selected: _currentIndex == index,
-                        corSelecionada: corSelecionada,
-                        corNaoSelecionada: corNaoSelecionada,
-                        onTap: () => setState(() => _currentIndex = index),
-                      ),
-                    );
-                  }),
+class _ItemAba extends StatelessWidget {
+  final _AbaInfo info;
+  final bool ativo;
+  final VoidCallback onTap;
+  const _ItemAba({required this.info, required this.ativo, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.cores;
+    final cor = ativo ? c.destaque : c.abaInativa;
+    // No escuro o destaque e' o azul claro; o off-white fica mais
+    // legivel como cor da aba ativa sobre a camada escura.
+    final corAtiva = Theme.of(context).brightness == Brightness.dark ? c.textoPrimario : cor;
+    return Semantics(
+      selected: ativo,
+      button: true,
+      label: info.rotulo,
+      child: InkResponse(
+        onTap: onTap,
+        highlightShape: BoxShape.rectangle,
+        containedInkWell: true,
+        child: ExcludeSemantics(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              AnimatedSwitcher(
+                duration: const Duration(milliseconds: 160),
+                child: Icon(
+                  ativo ? info.iconeAtivo : info.icone,
+                  key: ValueKey(ativo),
+                  size: 24,
+                  color: ativo ? corAtiva : c.abaInativa,
                 ),
               ),
-            ),
+              const SizedBox(height: 4),
+              Text(
+                info.rotulo,
+                maxLines: 1,
+                overflow: TextOverflow.fade,
+                softWrap: false,
+                textScaler: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.3),
+                style: context.textos.labelSmall?.copyWith(
+                  color: ativo ? corAtiva : c.abaInativa,
+                  fontWeight: ativo ? FontWeight.w700 : FontWeight.w500,
+                ),
+              ),
+            ],
           ),
-        );
-      },
+        ),
+      ),
     );
   }
 }
 
 class _ItemTour extends StatelessWidget {
-  final IconData icon;
+  final IconData icone;
   final String texto;
-  const _ItemTour({required this.icon, required this.texto});
+  const _ItemTour({required this.icone, required this.texto});
 
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.only(bottom: Espaco.md),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icon, size: 20, color: Theme.of(context).colorScheme.primary),
-          const SizedBox(width: 12),
-          Expanded(child: Text(texto, style: Theme.of(context).textTheme.bodyMedium)),
-        ],
-      ),
-    );
-  }
-}
-
-class _NavItem extends StatelessWidget {
-  final IconData icon;
-  final String label;
-  final bool selected;
-  final Color corSelecionada;
-  final Color corNaoSelecionada;
-  final VoidCallback onTap;
-
-  const _NavItem({
-    required this.icon,
-    required this.label,
-    required this.selected,
-    required this.corSelecionada,
-    required this.corNaoSelecionada,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final color = selected ? corSelecionada : corNaoSelecionada;
-    return InkWell(
-      onTap: onTap,
-      splashColor: Colors.transparent,
-      highlightColor: Colors.transparent,
-      overlayColor: const WidgetStatePropertyAll(Colors.transparent),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(icon, color: color, size: 22),
-          const SizedBox(height: 2),
-          Text(
-            label,
-            textAlign: TextAlign.center,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-              fontSize: 10,
-              color: color,
-              fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-            ),
-          ),
+          Icon(icone, size: 22),
+          const SizedBox(width: Espaco.sm),
+          Expanded(child: Text(texto, style: context.textos.bodyMedium)),
         ],
       ),
     );

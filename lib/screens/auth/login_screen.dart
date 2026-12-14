@@ -98,7 +98,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     // claro, mesmo que a pessoa tenha deixado o modo escuro ligado
     // antes de sair (senao o texto fica branco sobre fundo branco).
     return Theme(
-      data: AppTheme.light(ehAwake: false),
+      data: AppTheme.light(),
       child: Scaffold(
         backgroundColor: AwakeColors.navy,
       body: SafeArea(

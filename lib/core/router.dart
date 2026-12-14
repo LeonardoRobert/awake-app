@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../models/event_model.dart';
 import '../models/shift_model.dart';
 import '../models/treinamento_model.dart';
+import '../models/video_youtube_model.dart';
 import '../providers/auth_provider.dart';
 import '../screens/auth/login_screen.dart';
 import '../screens/auth/redefinir_senha_screen.dart';
@@ -15,7 +16,10 @@ import '../screens/calendar/escala_grade_screen.dart';
 import '../screens/calendar/event_detail_screen.dart';
 import '../screens/calendar/event_form_screen.dart';
 import '../screens/financeiro/financeiro_screen.dart';
+import '../screens/avisos/aviso_detalhe_screen.dart';
+import '../screens/explorar/culto_screen.dart';
 import '../screens/home/home_shell.dart';
+import '../screens/profile/profile_screen.dart';
 import '../screens/training/treinamento_detail_screen.dart';
 import '../screens/training/treinamento_form_screen.dart';
 import '../screens/training/treinamentos_screen.dart';
@@ -67,6 +71,22 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/termos', builder: (context, state) => const TermosScreen()),
       GoRoute(path: '/financeiro', builder: (context, state) => const FinanceiroScreen()),
       GoRoute(path: '/', builder: (context, state) => const HomeShell()),
+      // Perfil abre pelo avatar no header de qualquer aba.
+      GoRoute(path: '/perfil', builder: (context, state) => const ProfileScreen()),
+      // Aviso aberto (feed, notificacao ou link vindo do WhatsApp).
+      GoRoute(
+        path: '/avisos/:id',
+        builder: (context, state) => AvisoDetalheScreen(avisoId: state.pathParameters['id']!),
+      ),
+      // Culto (video do YouTube): player + Sobre + Minhas anotacoes.
+      GoRoute(
+        path: '/culto/:id',
+        builder: (context, state) => CultoScreen(
+          videoId: state.pathParameters['id']!,
+          video: state.extra is VideoYoutube ? state.extra as VideoYoutube : null,
+          abrirAnotacoes: state.uri.queryParameters['aba'] == 'anotacoes',
+        ),
+      ),
       GoRoute(
         path: '/admin/calendario',
         builder: (context, state) => const AdminCalendarioScreen(),

@@ -1,7 +1,7 @@
 name: awake_app
 description: App de gestao do ministerio Awake - calendario, voluntariado, metas e treinamentos.
 publish_to: 'none'
-version: 1.9.35+35
+version: 1.10.0+36
 
 environment:
   sdk: '>=3.3.0 <4.0.0'
@@ -53,8 +53,12 @@ dependencies:
   table_calendar: ^3.1.2
   uuid: ^4.4.0
 
-  # Tipografia (ver observacao em lib/core/theme/app_theme.dart sobre Canva Sans)
-  google_fonts: ^6.2.1
+  # "Adicionar ao meu calendario" no detalhe do evento (Android/iOS)
+  add_2_calendar: ^3.1.1
+
+  # Player do YouTube embutido na versao web (iframe) -- ja vinha como
+  # dependencia indireta, agora declarado porque o codigo usa direto.
+  web: ^1.1.1
 
   # Player de video embutido (usado no modulo de Treinamentos)
   webview_flutter: ^4.9.0
@@ -73,6 +77,33 @@ flutter:
   assets:
     - assets/images/
     - assets/images/projetos/
+
+  # Clear Sans (Intel, licenca Apache 2.0 -- ver
+  # assets/fonts/ClearSans-LICENSE.txt). Fonte oficial do redesign.
+  fonts:
+    - family: ClearSans
+      fonts:
+        - asset: assets/fonts/ClearSans-Regular.ttf
+        - asset: assets/fonts/ClearSans-Italic.ttf
+          style: italic
+        - asset: assets/fonts/ClearSans-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/ClearSans-MediumItalic.ttf
+          weight: 500
+          style: italic
+        - asset: assets/fonts/ClearSans-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/ClearSans-BoldItalic.ttf
+          weight: 700
+          style: italic
+    # Icones Phosphor (MIT -- assets/fonts/Phosphor-LICENSE.txt): linha
+    # (Regular) e preenchido (Fill, estado ativo). Ver lib/core/ui/icones.dart.
+    - family: PhosphorRegular
+      fonts:
+        - asset: assets/fonts/Phosphor-Regular.ttf
+    - family: PhosphorFill
+      fonts:
+        - asset: assets/fonts/Phosphor-Fill.ttf
 
 flutter_launcher_icons:
   android: true

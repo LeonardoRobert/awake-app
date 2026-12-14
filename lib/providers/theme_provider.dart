@@ -1,43 +1,55 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-enum PreferenciaTema { claro, escuro, maisEscuro }
+/// Preferencia de aparencia. O padrao e' [automatico] (segue o sistema
+/// do celular); a pessoa pode fixar Claro ou Escuro em Perfil >
+/// Configuracoes > Aparencia.
+enum PreferenciaTema { automatico, claro, escuro }
 
 extension PreferenciaTemaLabel on PreferenciaTema {
   String get label {
     switch (this) {
+      case PreferenciaTema.automatico:
+        return 'Automático';
       case PreferenciaTema.claro:
         return 'Claro';
       case PreferenciaTema.escuro:
         return 'Escuro';
-      case PreferenciaTema.maisEscuro:
-        return 'Mais escuro';
     }
   }
 
   String get descricao {
     switch (this) {
+      case PreferenciaTema.automatico:
+        return 'Acompanha o modo do seu celular.';
       case PreferenciaTema.claro:
-        return 'Fundo claro, o padrão.';
+        return 'Fundo claro o tempo todo.';
       case PreferenciaTema.escuro:
-        return 'Fundo escuro (azul-marinho).';
-      case PreferenciaTema.maisEscuro:
-        return 'Fundo preto de verdade — economiza bateria em tela AMOLED.';
+        return 'Fundo escuro o tempo todo.';
+    }
+  }
+
+  ThemeMode get themeMode {
+    switch (this) {
+      case PreferenciaTema.automatico:
+        return ThemeMode.system;
+      case PreferenciaTema.claro:
+        return ThemeMode.light;
+      case PreferenciaTema.escuro:
+        return ThemeMode.dark;
     }
   }
 }
 
 // Chave antiga (bool: escuro ou nao) -- mantida so pra migrar quem ja
-// tinha escolhido um tema antes dessa tela virar 3 opcoes, sem resetar
-// a preferencia de ninguem.
+// tinha escolhido um tema antes, sem resetar a preferencia de ninguem.
 const _chaveTemaEscuroAntiga = 'tema_escuro';
 const _chavePreferenciaTema = 'preferencia_tema';
 
-/// Controla o tema do app manualmente. Guarda a escolha no proprio
-/// aparelho (SharedPreferences), entao continua igual mesmo depois de
-/// fechar e abrir o app de novo.
+/// Guarda a escolha no proprio aparelho (SharedPreferences).
 class ThemeModeNotifier extends StateNotifier<PreferenciaTema> {
-  ThemeModeNotifier() : super(PreferenciaTema.claro) {
+  ThemeModeNotifier() : super(PreferenciaTema.automatico) {
     _carregarPreferencia();
   }
 
@@ -45,16 +57,19 @@ class ThemeModeNotifier extends StateNotifier<PreferenciaTema> {
     final prefs = await SharedPreferences.getInstance();
     final salvo = prefs.getString(_chavePreferenciaTema);
     if (salvo != null) {
+      // 'maisEscuro' (AMOLED, preto puro) deixou de existir no
+      // redesign -- quem tinha escolhido vira Escuro.
+      if (salvo == 'maisEscuro') {
+        state = PreferenciaTema.escuro;
+        return;
+      }
       state = PreferenciaTema.values.firstWhere(
         (v) => v.name == salvo,
-        orElse: () => PreferenciaTema.claro,
+        orElse: () => PreferenciaTema.automatico,
       );
       return;
     }
 
-    // Ninguem escolheu pela chave nova ainda -- confia na antiga
-    // (bool), se existir, pra nao resetar quem ja tinha ativado o
-    // modo escuro antes dessa tela virar 3 opcoes.
     final escuroAntigo = prefs.getBool(_chaveTemaEscuroAntiga);
     if (escuroAntigo == true) state = PreferenciaTema.escuro;
   }

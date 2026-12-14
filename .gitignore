@@ -36,3 +36,6 @@ ios/Flutter/Generated.xcconfig
 
 # Nunca commitar chaves reais se voce optar por editar env.dart diretamente
 # lib/core/env.dart
+
+# Previa visual local do redesign (goldens gerados por .preview/telas_test.dart)
+.preview/

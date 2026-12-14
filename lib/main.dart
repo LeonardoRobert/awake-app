@@ -7,7 +7,6 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'core/router.dart';
 import 'core/theme/app_theme.dart';
-import 'providers/auth_provider.dart';
 import 'providers/theme_provider.dart';
 import 'services/notification_service.dart';
 import 'services/supabase_service.dart';
@@ -43,6 +42,17 @@ class _AwakeAppState extends ConsumerState<AwakeApp> {
         ref.read(routerProvider).go('/redefinir-senha');
       }
     });
+
+    // Tocar numa notificacao abre o aviso / evento correspondente.
+    NotificationService.aoTocar = (dados) {
+      final router = ref.read(routerProvider);
+      final tipo = dados['tipo'];
+      if (tipo == 'aviso' && dados['aviso_id'] != null) {
+        router.push('/avisos/${dados['aviso_id']}');
+      } else if (tipo == 'novo_evento' && dados['evento_id'] != null) {
+        router.push('/eventos/${dados['evento_id']}');
+      }
+    };
   }
 
   @override
@@ -56,29 +66,16 @@ class _AwakeAppState extends ConsumerState<AwakeApp> {
     final router = ref.watch(routerProvider);
     final preferenciaTema = ref.watch(themeModeProvider);
 
-    // Antes do login (perfil ainda nao carregado), usa o tema Shallom
-    // como padrao -- e o app "guarda-chuva", o Awake e um dos
-    // ministerios dentro dele. Assim que a pessoa entra, se ela for
-    // Awake, o tema se ajusta sozinho pro amarelo/chama.
-    final ehAwake = ref.watch(currentProfileProvider).value?.pertenceAwake ?? false;
-
-    // 3 opcoes (Claro/Escuro/Mais escuro), controladas manualmente pela
-    // pessoa (ver Perfil) -- nao segue o tema do sistema. Como o
-    // ThemeMode nativo do Flutter so tem claro/escuro/sistema, resolve
-    // o ThemeData na mao aqui e forca o MaterialApp a sempre usar
-    // "theme" (nunca "darkTheme" por conta propria).
-    final temaResolvido = switch (preferenciaTema) {
-      PreferenciaTema.claro => AppTheme.light(ehAwake: ehAwake),
-      PreferenciaTema.escuro => AppTheme.dark(ehAwake: ehAwake),
-      PreferenciaTema.maisEscuro => AppTheme.amoled(ehAwake: ehAwake),
-    };
-
+    // Visual unico pra todo mundo (a identidade Awake amarela acabou
+    // no redesign). Padrao: segue o modo do sistema; a pessoa pode
+    // fixar Claro/Escuro em Perfil > Configuracoes > Aparencia.
     return MaterialApp.router(
       title: 'Shallom',
       debugShowCheckedModeBanner: false,
-      theme: temaResolvido,
-      darkTheme: temaResolvido,
-      themeMode: ThemeMode.light,
+      theme: AppTheme.light(),
+      darkTheme: AppTheme.dark(),
+      themeMode: preferenciaTema.themeMode,
+      themeAnimationDuration: const Duration(milliseconds: 250),
       // Sem isso, os componentes prontos do proprio Flutter (calendario
       // do seletor de data, seletor de hora, etc) aparecem em ingles
       // por padrao, mesmo com o resto do app em portugues.
