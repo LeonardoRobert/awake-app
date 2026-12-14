@@ -29,14 +29,19 @@ jobs:
 
       # Chave de upload (assinatura de release) vem dos Secrets do GitHub.
       # Sem os secrets, o build cai na chave de debug (ver build.gradle.kts).
+      # (O GitHub nao aceita `secrets` dentro de `if:` -- isso invalidava o
+      # arquivo inteiro e nenhum APK era gerado. A checagem fica no script.)
       - name: Configurar assinatura Android
-        if: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
         env:
           KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           STORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
           KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
         run: |
+          if [ -z "$KEYSTORE_B64" ]; then
+            echo "Sem os secrets de assinatura -- usando a chave de debug."
+            exit 0
+          fi
           echo "$KEYSTORE_B64" | base64 -d > android/app/upload-keystore.jks
           printf 'storePassword=%s\nkeyPassword=%s\nkeyAlias=%s\nstoreFile=upload-keystore.jks\n' \
             "$STORE_PASS" "$KEY_PASS" "$KEY_ALIAS" > android/key.properties
