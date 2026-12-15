@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/ui/icones.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
@@ -153,20 +154,20 @@ class _FinanceiroScreenState extends ConsumerState<FinanceiroScreen> {
               ),
               const SizedBox(height: 16),
               ListTile(
-                leading: const Icon(Icons.church_outlined),
+                leading: const Icon(Icones.quemSomos),
                 title: const Text('Dízimo'),
                 subtitle: const Text('Pode salvar um valor fixo pras próximas vezes'),
-                trailing: const Icon(Icons.chevron_right),
+                trailing: const Icon(Icones.avancar),
                 onTap: () {
                   Navigator.of(dialogContext).pop();
                   _abrirValorPix(context, ehDizimo: true);
                 },
               ),
               ListTile(
-                leading: const Icon(Icons.volunteer_activism_outlined),
+                leading: const Icon(Icones.servir),
                 title: const Text('Oferta'),
                 subtitle: const Text('Valor livre, cada vez que quiser'),
-                trailing: const Icon(Icons.chevron_right),
+                trailing: const Icon(Icones.avancar),
                 onTap: () {
                   Navigator.of(dialogContext).pop();
                   _abrirValorPix(context, ehDizimo: false);
@@ -323,7 +324,7 @@ class _FinanceiroScreenState extends ConsumerState<FinanceiroScreen> {
                       const SnackBar(content: Text('Código Pix copiado!')),
                     );
                   },
-                  icon: const Icon(Icons.copy),
+                  icon: const Icon(Icones.copiar),
                   label: const Text('Copiar código Pix'),
                   style: FilledButton.styleFrom(
                     padding: const EdgeInsets.symmetric(vertical: 14),
@@ -412,7 +413,7 @@ class _FinanceiroScreenState extends ConsumerState<FinanceiroScreen> {
           children: [
             FilledButton.icon(
               onPressed: () => _abrirEscolhaPix(context),
-              icon: const Icon(Icons.qr_code),
+              icon: const Icon(Icones.qrCode),
               label: const Text('Contribuir via Pix'),
               style: FilledButton.styleFrom(
                 padding: const EdgeInsets.symmetric(vertical: 16),
@@ -421,7 +422,7 @@ class _FinanceiroScreenState extends ConsumerState<FinanceiroScreen> {
             const SizedBox(height: 12),
             FilledButton.icon(
               onPressed: () => _abrirMenuCartao(context),
-              icon: const Icon(Icons.credit_card),
+              icon: const Icon(Icones.cartao),
               label: const Text('Contribuir via cartão'),
               style: FilledButton.styleFrom(
                 padding: const EdgeInsets.symmetric(vertical: 16),
@@ -445,7 +446,7 @@ class _FinanceiroScreenState extends ConsumerState<FinanceiroScreen> {
                     const SizedBox(height: 16),
                     OutlinedButton.icon(
                       onPressed: () => _copiarDadosBancarios(context),
-                      icon: const Icon(Icons.copy),
+                      icon: const Icon(Icones.copiar),
                       label: const Text('Copiar dados bancários'),
                     ),
                   ],
@@ -493,7 +494,7 @@ class _FinanceiroScreenState extends ConsumerState<FinanceiroScreen> {
                   IconButton(
                     tooltip: 'Mês anterior',
                     onPressed: () => _mudarMes(-1),
-                    icon: const Icon(Icons.chevron_left),
+                    icon: const Icon(Icones.voltar),
                   ),
                   Text(
                     _capitalizar(DateFormat("MMMM 'de' yyyy", 'pt_BR').format(_mesSelecionado)),
@@ -502,7 +503,7 @@ class _FinanceiroScreenState extends ConsumerState<FinanceiroScreen> {
                   IconButton(
                     tooltip: 'Próximo mês',
                     onPressed: _ehMesAtual ? null : () => _mudarMes(1),
-                    icon: const Icon(Icons.chevron_right),
+                    icon: const Icon(Icones.avancar),
                   ),
                 ],
               ),

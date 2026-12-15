@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/ui/icones.dart';
 import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../models/video_youtube_model.dart';
@@ -65,7 +66,7 @@ class _NossosConteudosScreenState extends State<NossosConteudosScreen> {
                 padding: const EdgeInsets.all(24),
                 children: [
                   const SizedBox(height: 40),
-                  const Icon(Icons.error_outline, size: 40),
+                  const Icon(Icones.erro, size: 40),
                   const SizedBox(height: 12),
                   const Text(
                     'Não foi possível carregar os vídeos agora.',
@@ -84,7 +85,7 @@ class _NossosConteudosScreenState extends State<NossosConteudosScreen> {
                   Center(
                     child: OutlinedButton.icon(
                       onPressed: _abrirCanal,
-                      icon: const Icon(Icons.open_in_new),
+                      icon: const Icon(Icones.linkExterno),
                       label: const Text('Abrir nosso canal no YouTube'),
                     ),
                   ),
@@ -128,7 +129,7 @@ class _NossosConteudosScreenState extends State<NossosConteudosScreen> {
                             color: Colors.black45,
                             shape: BoxShape.circle,
                           ),
-                          child: const Icon(Icons.play_arrow, color: Colors.white, size: 36),
+                          child: const Icon(Icones.play, color: Colors.white, size: 36),
                         ),
                       ],
                     ),
@@ -147,7 +148,7 @@ class _NossosConteudosScreenState extends State<NossosConteudosScreen> {
                     alignment: Alignment.centerLeft,
                     child: OutlinedButton.icon(
                       onPressed: () => _abrirMaterial(materiais[destaque.id]!),
-                      icon: const Icon(Icons.picture_as_pdf_outlined, size: 18),
+                      icon: const Icon(Icones.pdf, size: 18),
                       label: const Text('Visualizar material'),
                     ),
                   ),
@@ -189,7 +190,7 @@ class _NossosConteudosScreenState extends State<NossosConteudosScreen> {
                                   alignment: Alignment.centerLeft,
                                   child: TextButton.icon(
                                     onPressed: () => _abrirMaterial(materiais[video.id]!),
-                                    icon: const Icon(Icons.picture_as_pdf_outlined, size: 16),
+                                    icon: const Icon(Icones.pdf, size: 16),
                                     label: const Text('Visualizar material'),
                                   ),
                                 ),

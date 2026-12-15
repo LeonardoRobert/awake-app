@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../core/ui/icones.dart';
 import '../models/event_model.dart';
 import '../models/profile_model.dart';
 import '../screens/calendar/escala_grade_screen.dart';
@@ -61,13 +62,13 @@ Future<void> abrirFluxoEscala(
             child: Text('Escala semanal ou mensal?', style: TextStyle(fontWeight: FontWeight.w600)),
           ),
           ListTile(
-            leading: const Icon(Icons.event_outlined),
+            leading: const Icon(Icones.agenda),
             title: const Text('Semanal'),
             subtitle: const Text('Escolhe pessoa por pessoa, culto a culto'),
             onTap: () => Navigator.of(dialogContext).pop('semanal'),
           ),
           ListTile(
-            leading: const Icon(Icons.table_chart_outlined),
+            leading: const Icon(Icones.tabela),
             title: const Text('Mensal'),
             subtitle: const Text('Baixa/importa uma planilha do mês inteiro'),
             onTap: () => Navigator.of(dialogContext).pop('mensal'),

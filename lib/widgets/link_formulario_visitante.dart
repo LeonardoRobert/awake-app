@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../core/ui/icones.dart';
 import '../services/visitante_service.dart';
 import '../screens/volunteering/formulario_visitante_screen.dart';
 
@@ -21,10 +22,10 @@ class LinkFormularioVisitante extends StatelessWidget {
             Card(
               color: Colors.amber.withOpacity(0.15),
               child: ListTile(
-                leading: const Icon(Icons.person_add_alt_1_outlined),
+                leading: const Icon(Icones.visitante),
                 title: const Text('Registrar visitante'),
                 subtitle: const Text('Primeira Vez — cadastra quem você recebeu'),
-                trailing: const Icon(Icons.chevron_right),
+                trailing: const Icon(Icones.avancar),
                 onTap: () => Navigator.of(context).push(MaterialPageRoute(
                   builder: (_) => const FormularioVisitanteScreen(),
                 )),

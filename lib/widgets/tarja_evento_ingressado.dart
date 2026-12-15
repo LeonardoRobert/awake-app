@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../core/ui/icones.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../models/event_model.dart';
@@ -39,7 +40,7 @@ class TarjaEventoIngressado extends ConsumerWidget {
           children: [
             Row(
               children: [
-                const Icon(Icons.confirmation_num_outlined, size: 18),
+                const Icon(Icones.ingresso, size: 18),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(

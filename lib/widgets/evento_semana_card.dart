@@ -1,5 +1,6 @@
 import 'package:cross_file/cross_file.dart';
 import 'package:flutter/material.dart';
+import '../core/ui/icones.dart';
 import 'package:http/http.dart' as http;
 import 'package:intl/intl.dart';
 import 'package:share_plus/share_plus.dart';
@@ -144,7 +145,7 @@ class _EventoSemanaCardState extends State<EventoSemanaCard> {
               color: Colors.green.withOpacity(0.85),
               child: Row(
                 children: [
-                  const Icon(Icons.event_available, color: Colors.white, size: 16),
+                  const Icon(Icones.escalas, color: Colors.white, size: 16),
                   const SizedBox(width: 6),
                   Expanded(
                     child: Text(
@@ -169,7 +170,7 @@ class _EventoSemanaCardState extends State<EventoSemanaCard> {
                 const SizedBox(height: 8),
                 Row(
                   children: [
-                    const Icon(Icons.schedule, size: 16),
+                    const Icon(Icones.horario, size: 16),
                     const SizedBox(width: 6),
                     Text(DateFormat("EEEE, dd/MM 'às' HH:mm", 'pt_BR').format(data)),
                   ],
@@ -178,7 +179,7 @@ class _EventoSemanaCardState extends State<EventoSemanaCard> {
               const SizedBox(height: 4),
               Row(
                 children: [
-                  const Icon(Icons.place, size: 16),
+                  const Icon(Icones.local, size: 16),
                   const SizedBox(width: 6),
                   Expanded(child: Text(evento.local!)),
                 ],
@@ -207,7 +208,7 @@ class _EventoSemanaCardState extends State<EventoSemanaCard> {
                       width: 16,
                       child: CircularProgressIndicator(strokeWidth: 2),
                     )
-                  : const Icon(Icons.share),
+                  : const Icon(Icones.compartilhar),
               label: Text(_compartilhando ? 'Preparando...' : 'Compartilhar no WhatsApp'),
             ),
             if (evento.fotoStoryUrl != null) ...[
@@ -220,7 +221,7 @@ class _EventoSemanaCardState extends State<EventoSemanaCard> {
                         width: 16,
                         child: CircularProgressIndicator(strokeWidth: 2),
                       )
-                    : const Icon(Icons.camera_alt_outlined),
+                    : const Icon(Icones.camera),
                 label: Text(
                   _compartilhandoInstagram ? 'Preparando...' : 'Adicionar ao Instagram',
                 ),

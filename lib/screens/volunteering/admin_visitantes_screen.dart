@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/ui/icones.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import '../../core/erro_amigavel.dart';
@@ -216,7 +217,7 @@ class _AdminVisitantesScreenState extends State<AdminVisitantesScreen> {
                             onPressed: () => _copiar(
                               'Visitantes de $dataFormatada (${grupo.length}):\n\n$textoDoDia',
                             ),
-                            icon: const Icon(Icons.copy_outlined, size: 16),
+                            icon: const Icon(Icones.copiar, size: 16),
                             label: const Text('Copiar dia'),
                           ),
                         ],
@@ -261,7 +262,7 @@ class _AdminVisitantesScreenState extends State<AdminVisitantesScreen> {
           '${idade != null ? ' • $idade anos' : ''}'
           '${v.nomeRegistrador != null ? ' • registrado por ${v.nomeRegistrador}' : ''}',
         ),
-        trailing: v.lido ? null : const Icon(Icons.circle, color: Colors.red, size: 10),
+        trailing: v.lido ? null : const Icon(Icones.ponto, color: Colors.red, size: 10),
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
@@ -283,7 +284,7 @@ class _AdminVisitantesScreenState extends State<AdminVisitantesScreen> {
                   children: [
                     TextButton.icon(
                       onPressed: () => _copiar(_textoParaWhatsApp(v)),
-                      icon: const Icon(Icons.copy_outlined, size: 16),
+                      icon: const Icon(Icones.copiar, size: 16),
                       label: const Text('Copiar'),
                     ),
                     if (!v.lido)

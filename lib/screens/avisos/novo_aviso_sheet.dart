@@ -108,7 +108,7 @@ class _FolhaNovoAvisoState extends ConsumerState<_FolhaNovoAviso> {
   @override
   Widget build(BuildContext context) {
     final c = context.cores;
-    final publicos = ref.watch(publicosDisponiveisProvider).value ?? const PublicosDisponiveis();
+    final publicos = ref.watch(publicosDisponiveisProvider).valueOrNull ?? const PublicosDisponiveis();
 
     return Column(
       children: [

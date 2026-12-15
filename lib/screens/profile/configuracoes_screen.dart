@@ -37,7 +37,7 @@ class _NotificacoesState extends ConsumerState<_Notificacoes> {
   @override
   Widget build(BuildContext context) {
     final async = ref.watch(preferenciasNotificacaoProvider);
-    final p = _local ?? async.value;
+    final p = _local ?? async.valueOrNull;
     if (p == null) {
       return async.hasError ? const SizedBox.shrink() : const EsqueletoLista(itens: 2);
     }

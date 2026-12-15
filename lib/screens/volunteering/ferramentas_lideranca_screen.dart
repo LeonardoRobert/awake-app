@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/ui/icones.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../models/profile_model.dart';
 import '../../providers/auth_provider.dart';
@@ -39,10 +40,10 @@ class FerramentasLiderancaScreen extends ConsumerWidget {
               if (profile.isAdmin) ...[
                 Card(
                   child: ListTile(
-                    leading: const Icon(Icons.pin_outlined),
+                    leading: const Icon(Icones.contador),
                     title: const Text('Contador de evento'),
                     subtitle: const Text('EBD, Culto de Celebração e Culto da Família'),
-                    trailing: const Icon(Icons.chevron_right),
+                    trailing: const Icon(Icones.avancar),
                     onTap: () => Navigator.of(context).push(MaterialPageRoute(
                       builder: (_) => const ContadorEventoScreen(),
                     )),
@@ -53,10 +54,10 @@ class FerramentasLiderancaScreen extends ConsumerWidget {
               for (final m in ministeriosLiderados) ...[
                 Card(
                   child: ListTile(
-                    leading: const Icon(Icons.groups_outlined),
+                    leading: const Icon(Icones.grupo),
                     title: Text('Check-in — ${m.ministerio.labelMinisterio}'),
                     subtitle: const Text('Registre em massa quem esteve presente hoje'),
-                    trailing: const Icon(Icons.chevron_right),
+                    trailing: const Icon(Icones.avancar),
                     onTap: () => Navigator.of(context).push(MaterialPageRoute(
                       builder: (_) => CheckinMinisterioScreen(ministerio: m.ministerio),
                     )),

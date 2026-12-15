@@ -93,8 +93,8 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
   @override
   Widget build(BuildContext context) {
     final eventosAsync = ref.watch(upcomingEventsProvider);
-    final perfil = ref.watch(currentProfileProvider).value;
-    final eventos = eventosAsync.value ?? const <EventModel>[];
+    final perfil = ref.watch(currentProfileProvider).valueOrNull;
+    final eventos = eventosAsync.valueOrNull ?? const <EventModel>[];
 
     // Chips: so os ministerios que tem evento visivel pra pessoa.
     final escoposPresentes = ordemEscopos.where((s) => eventos.any((e) => e.escopo == s)).toList();

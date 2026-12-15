@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/ui/icones.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -71,7 +72,7 @@ class _LeaderShiftDetailScreenState extends ConsumerState<LeaderShiftDetailScree
         title: Text('Inscritos — ${DateFormat('dd/MM/yyyy').format(widget.data)}'),
         actions: [
           IconButton(
-            icon: const Icon(Icons.qr_code_scanner),
+            icon: const Icon(Icones.scanner),
             tooltip: 'Fazer check-in',
             onPressed: () => context.push('/checkin'),
           ),
@@ -82,7 +83,7 @@ class _LeaderShiftDetailScreenState extends ConsumerState<LeaderShiftDetailScree
         icon: _escalando
             ? const SizedBox(
                 height: 16, width: 16, child: CircularProgressIndicator(strokeWidth: 2))
-            : const Icon(Icons.person_add_alt_1),
+            : const Icon(Icones.visitante),
         label: const Text('Escalar alguém'),
       ),
       body: signupsAsync.when(
@@ -99,7 +100,7 @@ class _LeaderShiftDetailScreenState extends ConsumerState<LeaderShiftDetailScree
               final feito = signup.status == SignupStatus.checkInFeito;
               return ListTile(
                 leading: Icon(
-                  feito ? Icons.check_circle : Icons.person,
+                  feito ? Icones.sucesso : Icones.pessoa,
                   color: feito ? Colors.green : null,
                 ),
                 title: Text(signup.userNome ?? 'Membro'),
@@ -154,7 +155,7 @@ class _DialogBuscaMembroState extends ConsumerState<_DialogBuscaMembro> {
               autofocus: true,
               decoration: const InputDecoration(
                 hintText: 'Nome da pessoa',
-                prefixIcon: Icon(Icons.search),
+                prefixIcon: Icon(Icones.buscar),
               ),
               onChanged: _buscar,
             ),

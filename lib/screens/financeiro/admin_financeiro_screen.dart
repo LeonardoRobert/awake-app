@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/ui/icones.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -76,7 +77,7 @@ class _AdminFinanceiroScreenState extends ConsumerState<AdminFinanceiroScreen> {
                         controller: _buscaController,
                         decoration: const InputDecoration(
                           labelText: 'Buscar pessoa',
-                          prefixIcon: Icon(Icons.search),
+                          prefixIcon: Icon(Icones.buscar),
                         ),
                         onChanged: (_) => setState(() {}),
                       ),
@@ -342,7 +343,7 @@ class _PainelLancamentoState extends ConsumerState<_PainelLancamento> {
                               width: 16,
                               child: CircularProgressIndicator(strokeWidth: 2),
                             )
-                          : const Icon(Icons.add),
+                          : const Icon(Icones.mais),
                       label: const Text('Lançar'),
                     ),
                   ],
@@ -385,7 +386,7 @@ class _PainelLancamentoState extends ConsumerState<_PainelLancamento> {
                                 c.eventoId != null,
                             trailing: IconButton(
                               tooltip: 'Apagar lançamento',
-                              icon: const Icon(Icons.delete_outline, color: Colors.red),
+                              icon: const Icon(Icones.apagar, color: Colors.red),
                               onPressed: () => _excluir(c.id),
                             ),
                           ),

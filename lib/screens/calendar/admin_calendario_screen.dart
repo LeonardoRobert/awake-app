@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/ui/icones.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -53,7 +54,7 @@ class _AdminCalendarioScreenState extends ConsumerState<AdminCalendarioScreen> {
               await context.push('/eventos/novo');
               ref.invalidate(upcomingEventsProvider);
             },
-            icon: const Icon(Icons.add),
+            icon: const Icon(Icones.mais),
             label: const Text('Novo evento'),
           ),
           const SizedBox(width: 16),
@@ -346,7 +347,7 @@ class _PainelDetalhes extends ConsumerWidget {
               ),
               child: Row(
                 children: [
-                  const Icon(Icons.visibility_outlined, size: 18),
+                  const Icon(Icones.olho, size: 18),
                   const SizedBox(width: 8),
                   Text('Visível para: ${_quemVe(evento)}',
                       style: const TextStyle(fontWeight: FontWeight.w600)),
@@ -357,7 +358,7 @@ class _PainelDetalhes extends ConsumerWidget {
 
             Row(
               children: [
-                const Icon(Icons.schedule, size: 18),
+                const Icon(Icones.horario, size: 18),
                 const SizedBox(width: 8),
                 Text(DateFormat('dd/MM/yyyy HH:mm').format(ocorrencia.data)),
               ],
@@ -366,7 +367,7 @@ class _PainelDetalhes extends ConsumerWidget {
               const SizedBox(height: 8),
               Row(
                 children: [
-                  const Icon(Icons.repeat, size: 18),
+                  const Icon(Icones.repetir, size: 18),
                   const SizedBox(width: 8),
                   Text(
                     'Repete toda ${DateFormat('EEEE', 'pt_BR').format(evento.dataInicio)}'
@@ -379,7 +380,7 @@ class _PainelDetalhes extends ConsumerWidget {
               const SizedBox(height: 8),
               Row(
                 children: [
-                  const Icon(Icons.place, size: 18),
+                  const Icon(Icones.local, size: 18),
                   const SizedBox(width: 8),
                   Text(evento.local!),
                 ],
@@ -404,14 +405,14 @@ class _PainelDetalhes extends ConsumerWidget {
                     await context.push('/eventos/novo', extra: evento);
                     onAlterado();
                   },
-                  icon: const Icon(Icons.edit),
+                  icon: const Icon(Icones.editar),
                   label: const Text('Editar'),
                 ),
                 const SizedBox(width: 12),
                 OutlinedButton.icon(
                   style: OutlinedButton.styleFrom(foregroundColor: Colors.red),
                   onPressed: () => _excluir(context, ref),
-                  icon: const Icon(Icons.delete_outline),
+                  icon: const Icon(Icones.apagar),
                   label: const Text('Excluir'),
                 ),
               ],

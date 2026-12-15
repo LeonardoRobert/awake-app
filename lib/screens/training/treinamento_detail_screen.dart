@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
+import '../../core/ui/icones.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../models/treinamento_model.dart';
 
@@ -52,7 +53,7 @@ class _TreinamentoDetailScreenState extends State<TreinamentoDetailScreen> {
               padding: const EdgeInsets.all(24),
               child: Column(
                 children: [
-                  const Icon(Icons.play_circle_outline, size: 64),
+                  const Icon(Icones.explorar, size: 64),
                   const SizedBox(height: 16),
                   const Text(
                     'No navegador, o vídeo abre numa aba do YouTube.',
@@ -61,7 +62,7 @@ class _TreinamentoDetailScreenState extends State<TreinamentoDetailScreen> {
                   const SizedBox(height: 16),
                   FilledButton.icon(
                     onPressed: _abrirNoNavegador,
-                    icon: const Icon(Icons.open_in_new),
+                    icon: const Icon(Icones.linkExterno),
                     label: const Text('Assistir no YouTube'),
                   ),
                 ],

@@ -1,5 +1,6 @@
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import '../../core/ui/icones.dart';
 import 'package:intl/intl.dart';
 import '../../core/erro_amigavel.dart';
 import '../../models/video_youtube_model.dart';
@@ -170,7 +171,7 @@ class _MeusConteudosScreenState extends State<MeusConteudosScreen> {
                       else if (materialUrl == null)
                         OutlinedButton.icon(
                           onPressed: () => _anexarMaterial(video),
-                          icon: const Icon(Icons.attach_file, size: 18),
+                          icon: const Icon(Icones.material, size: 18),
                           label: const Text('Anexar material'),
                         )
                       else
@@ -180,12 +181,12 @@ class _MeusConteudosScreenState extends State<MeusConteudosScreen> {
                           children: [
                             OutlinedButton.icon(
                               onPressed: () => _anexarMaterial(video),
-                              icon: const Icon(Icons.sync, size: 18),
+                              icon: const Icon(Icones.sincronizar, size: 18),
                               label: const Text('Substituir material'),
                             ),
                             TextButton.icon(
                               onPressed: () => _removerMaterial(video),
-                              icon: const Icon(Icons.delete_outline, size: 18, color: Colors.red),
+                              icon: const Icon(Icones.apagar, size: 18, color: Colors.red),
                               label: const Text('Remover', style: TextStyle(color: Colors.red)),
                             ),
                           ],

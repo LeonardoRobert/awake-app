@@ -39,8 +39,8 @@ class _AvisosScreenState extends ConsumerState<AvisosScreen> {
   @override
   Widget build(BuildContext context) {
     final feedAsync = ref.watch(feedAvisosProvider);
-    final podePublicar = ref.watch(publicosDisponiveisProvider).value?.podePublicar ?? false;
-    final avisos = feedAsync.value ?? const <Aviso>[];
+    final podePublicar = ref.watch(publicosDisponiveisProvider).valueOrNull?.podePublicar ?? false;
+    final avisos = feedAsync.valueOrNull ?? const <Aviso>[];
     final naoLidos = avisos.where((a) => !a.lido).length;
 
     // Chips: so os publicos que aparecem no feed da pessoa.

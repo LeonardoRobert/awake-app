@@ -64,7 +64,7 @@ class CultosNotifier extends AsyncNotifier<EstadoCultos> {
   }
 
   Future<void> carregarMais() async {
-    final atual = state.value;
+    final atual = state.valueOrNull;
     if (atual == null || !atual.temMais || atual.carregandoMais) return;
     state = AsyncData(atual.copyWith(carregandoMais: true));
     try {
@@ -82,7 +82,7 @@ final cultosProvider = AsyncNotifierProvider<CultosNotifier, EstadoCultos>(Culto
 /// Um culto pelo id -- da lista ja carregada, ou direto do YouTube
 /// (ex: aberto pelos Salvos ou pelas anotacoes).
 final cultoPorIdProvider = FutureProvider.autoDispose.family<Culto?, String>((ref, id) async {
-  final lista = ref.watch(cultosProvider).value?.cultos ?? const [];
+  final lista = ref.watch(cultosProvider).valueOrNull?.cultos ?? const [];
   for (final c in lista) {
     if (c.id == id) return c;
   }

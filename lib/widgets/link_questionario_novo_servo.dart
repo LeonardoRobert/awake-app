@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../core/ui/icones.dart';
 import '../services/questionario_service.dart';
 import '../screens/volunteering/questionario_novo_servo_screen.dart';
 
@@ -29,10 +30,10 @@ class LinkQuestionarioNovoServo extends StatelessWidget {
             Card(
               color: Colors.amber.withOpacity(0.15),
               child: ListTile(
-                leading: const Icon(Icons.assignment_outlined),
+                leading: const Icon(Icones.escala),
                 title: const Text('Questionário de novo servo'),
                 subtitle: const Text('Preenche rapidinho, é só a primeira vez'),
-                trailing: const Icon(Icons.chevron_right),
+                trailing: const Icon(Icones.avancar),
                 onTap: () => Navigator.of(context).push(MaterialPageRoute(
                   builder: (_) => const QuestionarioNovoServoScreen(),
                 )),

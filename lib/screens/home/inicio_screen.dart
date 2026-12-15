@@ -44,11 +44,11 @@ class InicioScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final agora = DateTime.now();
-    final perfil = ref.watch(currentProfileProvider).value;
+    final perfil = ref.watch(currentProfileProvider).valueOrNull;
     final primeiroNome = (perfil?.nome ?? '').trim().split(' ').first;
-    final aoVivo = ref.watch(aoVivoProvider).value;
-    final escalas = ref.watch(_minhaEscalaSemanaProvider).value ?? const [];
-    final avisoNaoLido = (ref.watch(feedAvisosProvider).value ?? const <Aviso>[]).where((a) => !a.lido).firstOrNull;
+    final aoVivo = ref.watch(aoVivoProvider).valueOrNull;
+    final escalas = ref.watch(_minhaEscalaSemanaProvider).valueOrNull ?? const [];
+    final avisoNaoLido = (ref.watch(feedAvisosProvider).valueOrNull ?? const <Aviso>[]).where((a) => !a.lido).firstOrNull;
 
     return TelaTituloGrande(
       titulo: primeiroNome.isEmpty ? _saudacao(agora) : '${_saudacao(agora)}, $primeiroNome',
@@ -152,7 +152,7 @@ class _CartaoVersiculoState extends ConsumerState<_CartaoVersiculo> {
   Widget build(BuildContext context) {
     final c = context.cores;
     final versiculoAsync = ref.watch(versiculoDoDiaProvider);
-    final salvos = ref.watch(itensSalvosProvider('versiculo')).value ?? const [];
+    final salvos = ref.watch(itensSalvosProvider('versiculo')).valueOrNull ?? const [];
 
     return Container(
       width: double.infinity,
@@ -204,10 +204,12 @@ class _CartaoVersiculoState extends ConsumerState<_CartaoVersiculo> {
                 padding: const EdgeInsets.only(right: Espaco.md),
                 child: Text(
                   v.texto,
-                  style: context.textos.titleLarge?.copyWith(
+                  style: TextStyle(
+                    fontFamily: fonteVersiculo,
                     fontStyle: FontStyle.italic,
                     fontWeight: FontWeight.w400,
-                    height: 1.5,
+                    fontSize: 26,
+                    height: 1.3,
                     color: c.sobreCartaoDestaque,
                   ),
                 ),

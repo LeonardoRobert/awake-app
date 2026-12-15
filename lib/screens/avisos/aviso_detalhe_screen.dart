@@ -98,8 +98,8 @@ class _AvisoDetalheScreenState extends ConsumerState<AvisoDetalheScreen> {
   @override
   Widget build(BuildContext context) {
     final avisoAsync = ref.watch(avisoDetalheProvider(widget.avisoId));
-    final aviso = avisoAsync.value;
-    final ehAdmin = ref.watch(currentProfileProvider).value?.isAdmin ?? false;
+    final aviso = avisoAsync.valueOrNull;
+    final ehAdmin = ref.watch(currentProfileProvider).valueOrNull?.isAdmin ?? false;
     if (aviso != null) _marcarLido(aviso);
 
     return Scaffold(

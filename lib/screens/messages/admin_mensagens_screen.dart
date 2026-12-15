@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/ui/icones.dart';
 import 'package:intl/intl.dart';
 import '../../models/mensagem_model.dart';
 import '../../services/mensagem_service.dart';
@@ -143,7 +144,7 @@ class _ListaMensagensState extends State<_ListaMensagens> {
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               Icon(
-                                m.anonimo ? Icons.visibility_off_outlined : Icons.person_outline,
+                                m.anonimo ? Icones.olhoFechado : Icones.pessoa,
                                 size: 16,
                               ),
                               const SizedBox(width: 6),

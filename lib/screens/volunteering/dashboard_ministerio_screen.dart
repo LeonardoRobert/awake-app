@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/ui/icones.dart';
 import 'package:intl/intl.dart';
 import '../../models/event_model.dart';
 import '../../models/profile_model.dart';
@@ -559,7 +560,7 @@ class _DashboardMinisterioScreenState extends State<DashboardMinisterioScreen> {
                           children: _historicoOcasioes
                               .map((o) => ListTile(
                                     dense: true,
-                                    leading: const Icon(Icons.event_available_outlined),
+                                    leading: const Icon(Icones.escalas),
                                     title: Text(o.tipo),
                                     subtitle: Text(DateFormat('dd/MM/yyyy').format(o.data)),
                                     trailing: Text(
@@ -604,7 +605,7 @@ class _DashboardMinisterioScreenState extends State<DashboardMinisterioScreen> {
                             children: [
                               Row(
                                 children: [
-                                  Icon(Icons.warning_amber_rounded,
+                                  Icon(Icones.alerta,
                                       color: Colors.red.shade700, size: 20),
                                   const SizedBox(width: 8),
                                   Text('Lista de atenção',
@@ -763,7 +764,7 @@ class _ListaRanking extends StatelessWidget {
         children: entradas
             .map((e) => ListTile(
                   dense: true,
-                  leading: const Icon(Icons.emoji_events_outlined),
+                  leading: const Icon(Icones.trofeu),
                   title: Text(e.key),
                   trailing: Text('${e.value}x'),
                 ))

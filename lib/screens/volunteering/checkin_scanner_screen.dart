@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/ui/icones.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
@@ -212,7 +213,7 @@ class _CheckinScannerScreenState extends ConsumerState<CheckinScannerScreen>
         actions: [
           if (_qrCodeId == null)
             IconButton(
-              icon: const Icon(Icons.search),
+              icon: const Icon(Icones.buscar),
               tooltip: 'Buscar por nome',
               onPressed: _buscarPorNome,
             ),
@@ -272,7 +273,7 @@ class _CameraErroView extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(Icons.camera_alt_outlined, color: Colors.white, size: 40),
+              const Icon(Icones.camera, color: Colors.white, size: 40),
               const SizedBox(height: 16),
               const Text(
                 'Não foi possível abrir a câmera agora.',
@@ -282,7 +283,7 @@ class _CameraErroView extends StatelessWidget {
               const SizedBox(height: 16),
               FilledButton.icon(
                 onPressed: onTentarNovamente,
-                icon: const Icon(Icons.refresh),
+                icon: const Icon(Icones.atualizar),
                 label: const Text('Tentar novamente'),
               ),
               const SizedBox(height: 8),
@@ -459,8 +460,8 @@ class _TargetPicker extends StatelessWidget {
                             return ListTile(
                               leading: Icon(
                                 target.tipo == _TipoAlvo.escala
-                                    ? Icons.volunteer_activism
-                                    : Icons.event,
+                                    ? Icones.servir
+                                    : Icones.agenda,
                               ),
                               title: Text(target.label),
                               subtitle: Text(

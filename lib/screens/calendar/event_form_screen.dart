@@ -1,5 +1,6 @@
 import 'dart:typed_data';
 import 'package:flutter/material.dart';
+import '../../core/ui/icones.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
@@ -503,7 +504,7 @@ class _EventFormScreenState extends ConsumerState<EventFormScreen> {
                         ? null
                         : IconButton(
                             tooltip: 'Remover data de término',
-                            icon: const Icon(Icons.close, size: 18),
+                            icon: const Icon(Icones.fechar, size: 18),
                             onPressed: () => setState(() => _dataFim = null),
                           ),
                   ),
@@ -798,7 +799,7 @@ class _EventFormScreenState extends ConsumerState<EventFormScreen> {
     if (!temFotoNova && !temFotoExistente) {
       return OutlinedButton.icon(
         onPressed: () => _escolherFoto(ehStory: ehStory),
-        icon: const Icon(Icons.add_photo_alternate_outlined),
+        icon: const Icon(Icones.adicionarFoto),
         label: const Text('Adicionar foto'),
       );
     }
@@ -826,7 +827,7 @@ class _EventFormScreenState extends ConsumerState<EventFormScreen> {
             Expanded(
               child: OutlinedButton.icon(
                 onPressed: () => _escolherFoto(ehStory: ehStory),
-                icon: const Icon(Icons.edit),
+                icon: const Icon(Icones.editar),
                 label: const Text('Trocar'),
               ),
             ),
@@ -835,7 +836,7 @@ class _EventFormScreenState extends ConsumerState<EventFormScreen> {
               child: OutlinedButton.icon(
                 style: OutlinedButton.styleFrom(foregroundColor: Colors.red),
                 onPressed: () => _removerFotoSelecionada(ehStory: ehStory),
-                icon: const Icon(Icons.delete_outline),
+                icon: const Icon(Icones.apagar),
                 label: const Text('Remover'),
               ),
             ),

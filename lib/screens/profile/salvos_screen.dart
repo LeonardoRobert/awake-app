@@ -106,7 +106,16 @@ class _CartaoVersiculoSalvo extends StatelessWidget {
         children: [
           Padding(
             padding: const EdgeInsets.only(right: Espaco.sm),
-            child: Text(v.texto, style: context.textos.bodyLarge?.copyWith(fontStyle: FontStyle.italic)),
+            child: Text(
+              v.texto,
+              style: TextStyle(
+                fontFamily: fonteVersiculo,
+                fontStyle: FontStyle.italic,
+                fontSize: 21,
+                height: 1.35,
+                color: context.cores.textoPrimario,
+              ),
+            ),
           ),
           Row(
             children: [

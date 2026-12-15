@@ -1,5 +1,6 @@
 import 'dart:typed_data';
 import 'package:flutter/material.dart';
+import '../../core/ui/icones.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
@@ -223,7 +224,7 @@ class _OutdoorFormScreenState extends ConsumerState<OutdoorFormScreen> {
                               child: Image.network(_imagemUrlExistente!, fit: BoxFit.cover),
                             )
                           : const Center(
-                              child: Icon(Icons.add_photo_alternate_outlined, size: 40),
+                              child: Icon(Icones.adicionarFoto, size: 40),
                             ),
                 ),
               ),

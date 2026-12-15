@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart' show CupertinoPageTransitionsBuilder;
 import 'package:flutter/material.dart';
 import 'app_tokens.dart';
+import '../ui/icones.dart';
 
 export 'app_tokens.dart';
 
@@ -141,6 +142,12 @@ class AppTheme {
         iconTheme: IconThemeData(color: c.textoPrimario, size: 24),
       ),
       iconTheme: IconThemeData(color: c.textoPrimario, size: 22),
+      // Seta de voltar (e o X de fechar) automaticas das telas internas
+      // no mesmo estilo de linha dos outros icones.
+      actionIconTheme: ActionIconThemeData(
+        backButtonIconBuilder: (_) => const Icon(Icones.voltar),
+        closeButtonIconBuilder: (_) => const Icon(Icones.fechar),
+      ),
       dividerTheme: DividerThemeData(color: c.borda, thickness: 1, space: 1),
       cardTheme: CardThemeData(
         color: c.superficie,

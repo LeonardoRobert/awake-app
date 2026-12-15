@@ -28,7 +28,7 @@ class ServirScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final perfil = ref.watch(currentProfileProvider).value;
+    final perfil = ref.watch(currentProfileProvider).valueOrNull;
     void abrir(Widget tela) => Navigator.of(context).push(MaterialPageRoute(builder: (_) => tela));
 
     if (perfil == null) {

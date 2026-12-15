@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/ui/icones.dart';
 import 'package:intl/intl.dart';
 import '../../core/erro_amigavel.dart';
 import '../../models/event_model.dart';
@@ -171,7 +172,7 @@ class _ContadorEventoScreenState extends State<ContadorEventoScreen> {
               child: ListTile(
                 title: Text(item.evento.titulo),
                 subtitle: Text(DateFormat('HH:mm').format(item.data)),
-                trailing: const Icon(Icons.chevron_right),
+                trailing: const Icon(Icones.avancar),
                 onTap: () => _selecionar(item),
               ),
             );
@@ -205,12 +206,12 @@ class _ContadorEventoScreenState extends State<ContadorEventoScreen> {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 _BotaoContador(
-                  icon: Icons.remove,
+                  icon: Icones.menos,
                   onPressed: _carregandoContagem ? null : () => _ajustar(-1),
                 ),
                 const SizedBox(width: 24),
                 _BotaoContador(
-                  icon: Icons.add,
+                  icon: Icones.mais,
                   onPressed: _carregandoContagem ? null : () => _ajustar(1),
                 ),
               ],

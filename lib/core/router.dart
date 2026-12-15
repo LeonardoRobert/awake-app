@@ -17,6 +17,7 @@ import '../screens/calendar/event_detail_screen.dart';
 import '../screens/calendar/event_form_screen.dart';
 import '../screens/financeiro/financeiro_screen.dart';
 import '../screens/avisos/aviso_detalhe_screen.dart';
+import '../screens/escalas/disponibilidade_screen.dart';
 import '../screens/explorar/culto_screen.dart';
 import '../screens/home/home_shell.dart';
 import '../screens/profile/profile_screen.dart';
@@ -43,6 +44,11 @@ final routerProvider = Provider<GoRouter>((ref) {
     initialLocation: '/',
     refreshListenable: authNotifier,
     redirect: (context, state) {
+      // Volta do link de e-mail (fluxo implicito): o "#access_token=..."
+      // nao e' rota. O Supabase ja leu a sessao dele; o evento
+      // passwordRecovery (main.dart) leva pra /redefinir-senha.
+      if (state.uri.toString().contains('access_token=')) return '/';
+
       final session = ref.read(authStateProvider).value?.session;
       final isLoggedIn = session != null;
       final isAuthRoute = state.matchedLocation == '/login' ||
@@ -55,9 +61,15 @@ final routerProvider = Provider<GoRouter>((ref) {
       // link em profile_screen.dart usa /termos com a pessoa ja logada).
       final isRotaPublica = isAuthRoute || state.matchedLocation == '/termos';
 
-      if (!isLoggedIn && !isRotaPublica) return '/login';
+      // Sem login: vai pro login lembrando pra onde a pessoa queria ir
+      // (ex: link da escala mandado no WhatsApp), e volta pra la depois.
+      if (!isLoggedIn && !isRotaPublica) {
+        final destino = state.uri.toString();
+        return destino == '/' ? '/login' : '/login?de=${Uri.encodeComponent(destino)}';
+      }
       if (isLoggedIn && isAuthRoute && state.matchedLocation != '/redefinir-senha') {
-        return '/';
+        final de = state.uri.queryParameters['de'];
+        return (de != null && de.startsWith('/') && !de.startsWith('/login')) ? de : '/';
       }
       return null;
     },
@@ -77,6 +89,20 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/avisos/:id',
         builder: (context, state) => AvisoDetalheScreen(avisoId: state.pathParameters['id']!),
+      ),
+      // Disponibilidade na Escala de Servico (link que o lider manda no
+      // grupo do WhatsApp): /disponibilidade/louvor?ano=2027&mes=1
+      GoRoute(
+        path: '/disponibilidade/:ministerio',
+        builder: (context, state) {
+          final agora = DateTime.now();
+          final q = state.uri.queryParameters;
+          return DisponibilidadeScreen(
+            ministerio: state.pathParameters['ministerio']!,
+            ano: int.tryParse(q['ano'] ?? '') ?? agora.year,
+            mes: (int.tryParse(q['mes'] ?? '') ?? agora.month).clamp(1, 12),
+          );
+        },
       ),
       // Culto (video do YouTube): player + Sobre + Minhas anotacoes.
       GoRoute(

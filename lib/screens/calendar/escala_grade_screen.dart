@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/ui/icones.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
@@ -11,6 +12,9 @@ import '../../providers/auth_provider.dart';
 import '../../providers/event_provider.dart';
 import '../../services/escala_servico_service.dart';
 import '../../widgets/awake_app_bar.dart';
+import 'package:share_plus/share_plus.dart';
+import '../../core/ui/estrutura.dart' show mostrarFolha, ConteudoFolha;
+import '../../services/disponibilidade_service.dart';
 
 const _linkBase = 'https://leonardorobert.github.io/awake-app/app/';
 
@@ -57,6 +61,8 @@ class _EscalaGradeScreenState extends ConsumerState<EscalaGradeScreen>
   final _linhasPorMes = <String, List<_LinhaGrade>>{};
   final _carregandoMes = <String, bool>{};
   final _erroPorMes = <String, String>{};
+  // Respostas de disponibilidade dos membros (por mes) -- so leitura.
+  final _dispPorMes = <String, ResumoDisponibilidade?>{};
 
   bool get _ehDiaconos => widget.ministerio == 'diaconos';
 
@@ -128,6 +134,13 @@ class _EscalaGradeScreenState extends ConsumerState<EscalaGradeScreen>
 
       if (!mounted) return;
       setState(() => _linhasPorMes[chave] = linhas);
+
+      // Disponibilidade e' extra: se falhar (ex: SQL ainda nao rodado),
+      // a grade continua funcionando normal, so sem essa informacao.
+      try {
+        final disp = await DisponibilidadeService().resumo(widget.ministerio, _ano, mes);
+        if (mounted) setState(() => _dispPorMes[chave] = disp);
+      } catch (_) {}
     } catch (e) {
       // Sem isso, qualquer falha aqui deixava a aba desse mes presa em
       // "carregando" pra sempre, sem nenhum aviso.
@@ -380,6 +393,44 @@ class _EscalaGradeScreenState extends ConsumerState<EscalaGradeScreen>
     );
   }
 
+  String _chaveCulto(_LinhaGrade l) => '${l.evento.id}|${DateFormat('yyyy-MM-dd').format(l.data)}';
+
+  String _resumoDisp(ResumoDisponibilidade r, _LinhaGrade l) {
+    final resp = r.porCulto[_chaveCulto(l)] ?? const {};
+    final podem = resp.values.where((v) => v).length;
+    final nao = resp.values.where((v) => !v).length;
+    return '$podem podem · $nao não';
+  }
+
+  void _mostrarDisp(ResumoDisponibilidade r, _LinhaGrade l) {
+    final resp = r.porCulto[_chaveCulto(l)] ?? const {};
+    final podem = [for (final e in resp.entries) if (e.value) r.nome(e.key)]..sort();
+    final nao = [for (final e in resp.entries) if (!e.value) r.nome(e.key)]..sort();
+    final semResposta = [for (final m in r.membros) if (!resp.containsKey(m.$1)) m.$2];
+    Widget bloco(String titulo, List<String> nomes) => Padding(
+          padding: const EdgeInsets.only(bottom: 16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('$titulo (${nomes.length})', style: Theme.of(context).textTheme.titleSmall),
+              const SizedBox(height: 4),
+              Text(nomes.isEmpty ? '—' : nomes.join(', ')),
+            ],
+          ),
+        );
+    mostrarFolha(
+      context,
+      builder: (_) => ConteudoFolha(
+        titulo: '${l.evento.titulo} · ${DateFormat("dd/MM", 'pt_BR').format(l.data)}',
+        children: [
+          bloco('Podem servir', podem),
+          bloco('Não podem', nao),
+          bloco('Ainda não responderam', semResposta),
+        ],
+      ),
+    );
+  }
+
   Widget _corpoDoMes(int mes) {
     final chave = _chave(mes);
     final erro = _erroPorMes[chave];
@@ -412,8 +463,8 @@ class _EscalaGradeScreenState extends ConsumerState<EscalaGradeScreen>
       scrollDirection: Axis.horizontal,
       child: SingleChildScrollView(
         child: DataTable(
-          dataRowMinHeight: _ehDiaconos ? 96 : 56,
-          dataRowMaxHeight: _ehDiaconos ? 120 : 56,
+          dataRowMinHeight: _ehDiaconos ? 96 : 72,
+          dataRowMaxHeight: _ehDiaconos ? 120 : 76,
           columns: [
             const DataColumn(label: Text('Culto')),
             for (final c in _colunas!) DataColumn(label: Text(c.funcao)),
@@ -421,13 +472,27 @@ class _EscalaGradeScreenState extends ConsumerState<EscalaGradeScreen>
           rows: [
             for (final linha in linhas)
               DataRow(cells: [
-                DataCell(SizedBox(
-                  width: 130,
-                  child: Text(
-                    "${DateFormat("dd/MM (EEE)", 'pt_BR').format(linha.data)}\n${linha.evento.titulo}",
-                    style: const TextStyle(fontSize: 12),
+                DataCell(
+                  SizedBox(
+                    width: 130,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          "${DateFormat("dd/MM (EEE)", 'pt_BR').format(linha.data)}\n${linha.evento.titulo}",
+                          style: const TextStyle(fontSize: 12),
+                        ),
+                        if (_dispPorMes[chave] != null)
+                          Text(
+                            _resumoDisp(_dispPorMes[chave]!, linha),
+                            style: TextStyle(fontSize: 11, color: Theme.of(context).colorScheme.onSurfaceVariant),
+                          ),
+                      ],
+                    ),
                   ),
-                )),
+                  onTap: _dispPorMes[chave] == null ? null : () => _mostrarDisp(_dispPorMes[chave]!, linha),
+                ),
                 for (final c in _colunas!) DataCell(_celula(linha, c)),
               ]),
           ],
@@ -473,12 +538,17 @@ class _EscalaGradeScreenState extends ConsumerState<EscalaGradeScreen>
         showQrButton: false,
         actions: [
           IconButton(
-            icon: const Icon(Icons.copy_all_outlined),
+            icon: const Icon(Icones.whatsapp),
+            tooltip: 'Convocar: pedir disponibilidade no grupo',
+            onPressed: () => Share.share(textoConvocacao(widget.ministerio, _ano, _tabController.index + 1)),
+          ),
+          IconButton(
+            icon: const Icon(Icones.copiar),
             tooltip: 'Copiar pro WhatsApp',
             onPressed: () => _copiarParaWhatsApp(context),
           ),
           IconButton(
-            icon: const Icon(Icons.link),
+            icon: const Icon(Icones.link),
             tooltip: 'Copiar link',
             onPressed: () => _copiarLink(context),
           ),
@@ -495,13 +565,13 @@ class _EscalaGradeScreenState extends ConsumerState<EscalaGradeScreen>
                     children: [
                       IconButton(
                         tooltip: 'Ano anterior',
-                        icon: const Icon(Icons.chevron_left),
+                        icon: const Icon(Icones.voltar),
                         onPressed: () => _trocarAno(-1),
                       ),
                       Text('$_ano', style: Theme.of(context).textTheme.titleLarge),
                       IconButton(
                         tooltip: 'Próximo ano',
-                        icon: const Icon(Icons.chevron_right),
+                        icon: const Icon(Icones.avancar),
                         onPressed: () => _trocarAno(1),
                       ),
                     ],
@@ -563,7 +633,7 @@ class _CelulaAutocomplete extends StatelessWidget {
               suffixIcon: temPessoa
                   ? IconButton(
                       tooltip: 'Limpar seleção',
-                      icon: const Icon(Icons.close, size: 14),
+                      icon: const Icon(Icones.fechar, size: 14),
                       onPressed: () {
                         controller.clear();
                         onSelecionado(null);

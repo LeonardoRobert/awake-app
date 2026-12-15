@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/ui/icones.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../widgets/awake_app_bar.dart';
 
@@ -27,25 +28,25 @@ class NossasPaginasScreen extends StatelessWidget {
           ),
           _paginaTile(
             context,
-            icon: Icons.camera_alt_outlined,
+            icon: Icones.camera,
             titulo: 'Instagram Shallom',
             url: 'https://www.instagram.com/comunidade.shallom?igsh=bGI2aWtvMjBnNTR2&utm_source=qr',
           ),
           _paginaTile(
             context,
-            icon: Icons.facebook_outlined,
+            icon: Icones.facebook,
             titulo: 'Facebook Shallom',
             url: 'https://www.facebook.com/share/19MdKoMhtj/?mibextid=wwXIfr',
           ),
           _paginaTile(
             context,
-            icon: Icons.play_circle_outline,
+            icon: Icones.explorar,
             titulo: 'YouTube Shallom',
             url: 'https://youtube.com/@shallomonline?si=qrQh11noUx3nrG5v',
           ),
           _paginaTile(
             context,
-            icon: Icons.groups_outlined,
+            icon: Icones.grupo,
             titulo: 'Comunidade WhatsApp Shallom',
             url: 'https://chat.whatsapp.com/FeYDbZ7Ffn57KwX3zuVmTV',
           ),
@@ -56,13 +57,13 @@ class NossasPaginasScreen extends StatelessWidget {
           ),
           _paginaTile(
             context,
-            icon: Icons.camera_alt_outlined,
+            icon: Icones.camera,
             titulo: 'Instagram Awake',
             url: 'https://www.instagram.com/awake.shallom?igsh=MTM2bzc1djkzd291ZQ%3D%3D&utm_source=qr',
           ),
           _paginaTile(
             context,
-            icon: Icons.groups_outlined,
+            icon: Icones.grupo,
             titulo: 'Comunidade WhatsApp Awake',
             url: 'https://chat.whatsapp.com/LMnQVz1CzYoDKiVbDawp7j',
           ),
@@ -82,7 +83,7 @@ class NossasPaginasScreen extends StatelessWidget {
       child: ListTile(
         leading: Icon(icon),
         title: Text(titulo),
-        trailing: const Icon(Icons.open_in_new, size: 18),
+        trailing: const Icon(Icones.linkExterno, size: 18),
         onTap: () => _abrir(context, url),
       ),
     );

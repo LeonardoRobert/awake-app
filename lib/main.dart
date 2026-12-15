@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -7,6 +8,7 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'core/router.dart';
 import 'core/theme/app_theme.dart';
+import 'core/url_navegador.dart';
 import 'providers/theme_provider.dart';
 import 'services/notification_service.dart';
 import 'services/supabase_service.dart';
@@ -51,9 +53,44 @@ class _AwakeAppState extends ConsumerState<AwakeApp> {
         router.push('/avisos/${dados['aviso_id']}');
       } else if (tipo == 'novo_evento' && dados['evento_id'] != null) {
         router.push('/eventos/${dados['evento_id']}');
+      } else if (tipo == 'disponibilidade' && dados['ministerio'] != null) {
+        router.push('/disponibilidade/${dados['ministerio']}?ano=${dados['ano']}&mes=${dados['mes']}');
       }
     };
+
+    _processarLinkDeRecuperacao();
   }
+
+  /// Link do e-mail "Redefinir senha" (versao web):
+  ///   .../awake-app/app/?token_hash=XXX&type=recovery
+  /// O token vem no proprio link, entao funciona em QUALQUER aparelho ou
+  /// navegador -- diferente do fluxo padrao (PKCE), que so funcionava no
+  /// mesmo aparelho que pediu a redefinicao (pedia no app Android, abria
+  /// no navegador e falhava). Ao validar, o Supabase dispara
+  /// passwordRecovery e o listener acima leva pra "Nova senha".
+  Future<void> _processarLinkDeRecuperacao() async {
+    if (!kIsWeb) return;
+    final params = Uri.base.queryParameters;
+    final tokenHash = params['token_hash'];
+    if (tokenHash == null || params['type'] != 'recovery') return;
+
+    // Token e' de uso unico: tira da barra de endereco pra recarregar a
+    // pagina nao tentar usar de novo.
+    limparQueryDaUrl();
+    try {
+      await SupabaseService.client.auth.verifyOTP(tokenHash: tokenHash, type: OtpType.recovery);
+    } catch (_) {
+      ref.read(routerProvider).go('/login');
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        _mensageiro.currentState?.showSnackBar(const SnackBar(
+          content: Text('Esse link de redefinição expirou ou já foi usado. Peça um novo em "Esqueci minha senha".'),
+          duration: Duration(seconds: 8),
+        ));
+      });
+    }
+  }
+
+  final _mensageiro = GlobalKey<ScaffoldMessengerState>();
 
   @override
   void dispose() {
@@ -72,6 +109,7 @@ class _AwakeAppState extends ConsumerState<AwakeApp> {
     return MaterialApp.router(
       title: 'Shallom',
       debugShowCheckedModeBanner: false,
+      scaffoldMessengerKey: _mensageiro,
       theme: AppTheme.light(),
       darkTheme: AppTheme.dark(),
       themeMode: preferenciaTema.themeMode,

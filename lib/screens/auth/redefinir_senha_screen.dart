@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/ui/icones.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/erro_amigavel.dart';
@@ -51,7 +52,7 @@ class _RedefinirSenhaScreenState extends ConsumerState<RedefinirSenhaScreen> {
               ? Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Icon(Icons.check_circle, color: Colors.green, size: 64),
+                    const Icon(Icones.sucesso, color: Colors.green, size: 64),
                     const SizedBox(height: 16),
                     const Text(
                       'Senha atualizada! Você já pode entrar com a nova senha.',

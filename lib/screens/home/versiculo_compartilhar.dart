@@ -39,20 +39,20 @@ Future<Uint8List> gerarImagemVersiculo(Versiculo v) async {
       )..layout(maxWidth: largura - margem * 2);
 
   // Diminui a fonte ate o texto caber no miolo da imagem.
-  var tamanho = 68.0;
+  var tamanho = 84.0;
   late TextPainter corpo;
   while (true) {
     corpo = pintor(
       '“${v.texto}”',
       TextStyle(
-        fontFamily: fonteApp,
+        fontFamily: fonteVersiculo,
         fontStyle: FontStyle.italic,
         fontSize: tamanho,
-        height: 1.45,
+        height: 1.3,
         color: Paleta.offWhite,
       ),
     );
-    if (corpo.height <= 900 || tamanho <= 40) break;
+    if (corpo.height <= 900 || tamanho <= 48) break;
     tamanho -= 4;
   }
 

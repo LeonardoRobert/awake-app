@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/ui/icones.dart';
 import 'package:intl/intl.dart';
 import '../../models/escala_servico_model.dart';
 import '../../models/event_model.dart';
@@ -120,7 +121,7 @@ class _SecaoEscalaCultoState extends State<_SecaoEscalaCulto> {
                     autofocus: true,
                     decoration: const InputDecoration(
                       labelText: 'Buscar pessoa',
-                      prefixIcon: Icon(Icons.search),
+                      prefixIcon: Icon(Icones.buscar),
                     ),
                     onChanged: buscar,
                   ),
@@ -241,7 +242,7 @@ class _SecaoEscalaCultoState extends State<_SecaoEscalaCulto> {
                         title: Text(posicao.funcao),
                         subtitle: Text(posicao.nomePessoa ?? 'Ninguém escalado ainda'),
                         trailing: PopupMenuButton<String>(
-                          icon: const Icon(Icons.more_vert, size: 20),
+                          icon: const Icon(Icones.maisOpcoes, size: 20),
                           onSelected: (opcao) {
                             if (opcao == 'tirar') {
                               _desescalarPessoa(posicao);
@@ -269,7 +270,7 @@ class _SecaoEscalaCultoState extends State<_SecaoEscalaCulto> {
                               ? Colors.green.withOpacity(0.2)
                               : Colors.grey.withOpacity(0.2),
                           child: Icon(
-                            posicao.profileId != null ? Icons.check : Icons.person_outline,
+                            posicao.profileId != null ? Icones.confirmar : Icones.pessoa,
                             size: 18,
                           ),
                         ),
@@ -278,7 +279,7 @@ class _SecaoEscalaCultoState extends State<_SecaoEscalaCulto> {
               )),
           OutlinedButton.icon(
             onPressed: _adicionarFuncaoLivre,
-            icon: const Icon(Icons.add),
+            icon: const Icon(Icones.mais),
             label: const Text('Adicionar posição'),
           ),
         ],
@@ -301,7 +302,7 @@ class _SecaoEscalaCultoState extends State<_SecaoEscalaCulto> {
                       style: const TextStyle(fontWeight: FontWeight.w700)),
                 ),
                 IconButton(
-                  icon: const Icon(Icons.close, size: 18),
+                  icon: const Icon(Icones.fechar, size: 18),
                   tooltip: 'Remover essa posição da escala',
                   onPressed: () => _removerPosicao(posicao),
                 ),
@@ -316,14 +317,14 @@ class _SecaoEscalaCultoState extends State<_SecaoEscalaCulto> {
                   ? Colors.green.withOpacity(0.2)
                   : Colors.grey.withOpacity(0.2),
               child: Icon(
-                posicao.profileId != null ? Icons.check : Icons.person_outline,
+                posicao.profileId != null ? Icones.confirmar : Icones.pessoa,
                 size: 14,
               ),
             ),
             title: Text(posicao.nomePessoa ?? 'Escolher 1ª pessoa do casal'),
             trailing: posicao.profileId != null
                 ? IconButton(
-                    icon: const Icon(Icons.person_remove_outlined, size: 16),
+                    icon: const Icon(Icones.pessoaRemover, size: 16),
                     tooltip: 'Tirar essa pessoa (mantém a posição)',
                     onPressed: () => _desescalarPessoa(posicao, slot: 1),
                   )
@@ -338,14 +339,14 @@ class _SecaoEscalaCultoState extends State<_SecaoEscalaCulto> {
                   ? Colors.green.withOpacity(0.2)
                   : Colors.grey.withOpacity(0.2),
               child: Icon(
-                posicao.profileId2 != null ? Icons.check : Icons.person_outline,
+                posicao.profileId2 != null ? Icones.confirmar : Icones.pessoa,
                 size: 14,
               ),
             ),
             title: Text(posicao.nomePessoa2 ?? 'Escolher 2ª pessoa do casal'),
             trailing: posicao.profileId2 != null
                 ? IconButton(
-                    icon: const Icon(Icons.person_remove_outlined, size: 16),
+                    icon: const Icon(Icones.pessoaRemover, size: 16),
                     tooltip: 'Tirar essa pessoa (mantém a posição)',
                     onPressed: () => _desescalarPessoa(posicao, slot: 2),
                   )

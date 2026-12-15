@@ -1,7 +1,7 @@
 name: awake_app
 description: App de gestao do ministerio Awake - calendario, voluntariado, metas e treinamentos.
 publish_to: 'none'
-version: 1.10.1+37
+version: 1.11.0+38
 
 environment:
   sdk: '>=3.3.0 <4.0.0'
@@ -95,6 +95,13 @@ flutter:
           weight: 700
         - asset: assets/fonts/ClearSans-BoldItalic.ttf
           weight: 700
+          style: italic
+    # Instrument Serif (OFL -- assets/fonts/InstrumentSerif-LICENSE.txt):
+    # so pra versiculos e citacoes biblicas, sempre em italico.
+    - family: InstrumentSerif
+      fonts:
+        - asset: assets/fonts/InstrumentSerif-Regular.ttf
+        - asset: assets/fonts/InstrumentSerif-Italic.ttf
           style: italic
     # Icones Phosphor (MIT -- assets/fonts/Phosphor-LICENSE.txt): linha
     # (Regular) e preenchido (Fill, estado ativo). Ver lib/core/ui/icones.dart.

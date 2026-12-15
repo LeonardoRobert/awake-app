@@ -27,7 +27,7 @@ class AwakeAppBar extends ConsumerWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final profile = ref.watch(currentProfileProvider).value;
+    final profile = ref.watch(currentProfileProvider).valueOrNull;
     final isLider = profile?.isLider ?? false;
     final ehAwake = profile?.pertenceAwake ?? false;
 

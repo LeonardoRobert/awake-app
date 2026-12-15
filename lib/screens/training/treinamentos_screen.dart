@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/ui/icones.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/erro_amigavel.dart';
@@ -22,7 +23,7 @@ class TreinamentosScreen extends ConsumerWidget {
         showQrButton: false,
         leading: IconButton(
           tooltip: 'Voltar',
-          icon: const Icon(Icons.arrow_back),
+          icon: const Icon(Icones.voltar),
           onPressed: () {
             if (context.canPop()) {
               context.pop();
@@ -35,7 +36,7 @@ class TreinamentosScreen extends ConsumerWidget {
       floatingActionButton: isAdmin
           ? FloatingActionButton(
               onPressed: () => context.push('/treinamentos/novo'),
-              child: const Icon(Icons.add),
+              child: const Icon(Icones.mais),
             )
           : null,
       body: RefreshIndicator(
@@ -53,7 +54,7 @@ class TreinamentosScreen extends ConsumerWidget {
               itemBuilder: (context, index) {
                 final t = lista[index];
                 return ListTile(
-                  leading: const CircleAvatar(child: Icon(Icons.play_arrow)),
+                  leading: const CircleAvatar(child: Icon(Icones.play)),
                   title: Text(t.titulo),
                   subtitle: t.descricao != null
                       ? Text(t.descricao!, maxLines: 2, overflow: TextOverflow.ellipsis)
@@ -74,7 +75,7 @@ class TreinamentosScreen extends ConsumerWidget {
                             const PopupMenuItem(
                               value: 'editar',
                               child: ListTile(
-                                leading: Icon(Icons.edit),
+                                leading: Icon(Icones.editar),
                                 title: Text('Editar'),
                                 contentPadding: EdgeInsets.zero,
                               ),
@@ -82,7 +83,7 @@ class TreinamentosScreen extends ConsumerWidget {
                             const PopupMenuItem(
                               value: 'excluir',
                               child: ListTile(
-                                leading: Icon(Icons.delete_outline, color: Colors.red),
+                                leading: Icon(Icones.apagar, color: Colors.red),
                                 title: Text('Excluir', style: TextStyle(color: Colors.red)),
                                 contentPadding: EdgeInsets.zero,
                               ),

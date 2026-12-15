@@ -7,3 +7,4 @@ export 'basicos.dart';
 export 'carregamento.dart';
 export 'estrutura.dart';
 export 'icones.dart';
+export 'vidro.dart';

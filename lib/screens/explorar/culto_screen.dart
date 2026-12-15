@@ -23,8 +23,8 @@ class CultoScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final cultoAsync = ref.watch(cultoPorIdProvider(videoId));
-    final culto = cultoAsync.value;
-    final salvos = (ref.watch(itensSalvosProvider('culto')).value ?? const []).map((s) => s.chave).toSet();
+    final culto = cultoAsync.valueOrNull;
+    final salvos = (ref.watch(itensSalvosProvider('culto')).valueOrNull ?? const []).map((s) => s.chave).toSet();
     final salvo = salvos.contains(videoId);
 
     return Scaffold(
@@ -129,8 +129,8 @@ class _AbaSobre extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final ehAdmin = ref.watch(currentProfileProvider).value?.isAdmin ?? false;
-    final material = ref.watch(materialDoCultoProvider(culto.id)).value;
+    final ehAdmin = ref.watch(currentProfileProvider).valueOrNull?.isAdmin ?? false;
+    final material = ref.watch(materialDoCultoProvider(culto.id)).valueOrNull;
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(Espaco.tela, Espaco.md, Espaco.tela, Espaco.xxl),

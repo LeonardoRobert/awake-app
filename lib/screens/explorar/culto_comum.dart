@@ -130,12 +130,10 @@ class Miniatura extends StatelessWidget {
               Positioned(
                 left: 6,
                 bottom: 6,
-                child: Container(
+                child: Vidro(
+                  raio: BorderRadius.circular(Raio.chip),
+                  sombra: false,
                   padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
-                  decoration: BoxDecoration(
-                    color: context.cores.superficie,
-                    borderRadius: BorderRadius.circular(Raio.chip),
-                  ),
                   child: const IndicadorAoVivo(),
                 ),
               ),

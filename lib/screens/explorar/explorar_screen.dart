@@ -6,6 +6,7 @@ import '../../core/ui/ui.dart';
 import '../../models/culto_model.dart';
 import '../../providers/explorar_provider.dart';
 import '../../providers/inicio_provider.dart';
+import '../oracao/oracao_screen.dart';
 import 'culto_comum.dart';
 
 /// Explorar: cultos do canal do YouTube (@shallomonline). Destaque do
@@ -40,8 +41,8 @@ class _ExplorarScreenState extends ConsumerState<ExplorarScreen> {
   @override
   Widget build(BuildContext context) {
     final estadoAsync = ref.watch(cultosProvider);
-    final aoVivo = ref.watch(aoVivoProvider).value;
-    final salvos = (ref.watch(itensSalvosProvider('culto')).value ?? const []).map((s) => s.chave).toSet();
+    final aoVivo = ref.watch(aoVivoProvider).valueOrNull;
+    final salvos = (ref.watch(itensSalvosProvider('culto')).valueOrNull ?? const []).map((s) => s.chave).toSet();
     final filtrando = _categoria != null || _termo.isNotEmpty;
 
     return TelaTituloGrande(
@@ -95,6 +96,37 @@ class _ExplorarScreenState extends ConsumerState<ExplorarScreen> {
 
             return [
               if (!filtrando) SliverTela.box(_CartaoDestaque(culto: destaque)),
+              // Oracao saiu da tab bar: o acesso fica aqui (e em Perfil >
+              // Meus pedidos de oracao).
+              if (!filtrando)
+                SliverTela.box(
+                  Cartao.compacto(
+                    onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const OracaoScreen())),
+                    rotuloSemantico: 'Oração: pedidos e testemunhos',
+                    child: Row(
+                      children: [
+                        Container(
+                          width: 40,
+                          height: 40,
+                          decoration: BoxDecoration(color: context.cores.destaqueSuave, shape: BoxShape.circle),
+                          child: Icon(Icones.oracao, size: 20, color: context.cores.sobreDestaqueSuave),
+                        ),
+                        const SizedBox(width: Espaco.sm),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text('Oração', style: context.textos.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
+                              Text('Pedidos de oração e testemunhos', style: context.textos.bodySmall),
+                            ],
+                          ),
+                        ),
+                        Icon(Icones.avancar, size: 18, color: context.cores.textoSecundario),
+                      ],
+                    ),
+                  ),
+                  topo: Espaco.sm,
+                ),
               SliverToBoxAdapter(
                 child: Padding(
                   padding: EdgeInsets.only(top: filtrando ? 0 : Espaco.lg),
@@ -185,15 +217,38 @@ class _CartaoDestaque extends StatelessWidget {
         children: [
           AspectRatio(
             aspectRatio: 16 / 9,
-            child: Image.network(
-              culto.video.thumbnailGrandeUrl,
-              fit: BoxFit.cover,
-              errorBuilder: (_, __, ___) => Image.network(
-                culto.video.thumbnailUrl,
-                fit: BoxFit.cover,
-                errorBuilder: (_, __, ___) => ColoredBox(color: c.esqueleto),
-              ),
-              loadingBuilder: (_, child, p) => p == null ? child : const Esqueleto(raio: 0),
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                Image.network(
+                  culto.video.thumbnailGrandeUrl,
+                  fit: BoxFit.cover,
+                  errorBuilder: (_, __, ___) => Image.network(
+                    culto.video.thumbnailUrl,
+                    fit: BoxFit.cover,
+                    errorBuilder: (_, __, ___) => ColoredBox(color: c.esqueleto),
+                  ),
+                  loadingBuilder: (_, child, p) => p == null ? child : const Esqueleto(raio: 0),
+                ),
+                // Pill de vidro sobre a foto.
+                if (culto.aoVivo)
+                  Positioned(
+                    left: Espaco.sm,
+                    top: Espaco.sm,
+                    child: Vidro(
+                      raio: BorderRadius.circular(Raio.chip),
+                      padding: const EdgeInsets.symmetric(horizontal: Espaco.sm, vertical: 6),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const IndicadorAoVivo(comTexto: false),
+                          const SizedBox(width: 6),
+                          Text('Ao vivo agora', style: context.textos.labelMedium?.copyWith(fontWeight: FontWeight.w700)),
+                        ],
+                      ),
+                    ),
+                  ),
+              ],
             ),
           ),
           Padding(

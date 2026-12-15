@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/ui/icones.dart';
 import 'package:intl/intl.dart';
 import '../../models/questionario_model.dart';
 import '../../services/questionario_service.dart';
@@ -67,7 +68,7 @@ class _AdminQuestionariosScreenState extends State<AdminQuestionariosScreen> {
                         title: Text(q.nomePessoa ?? '(sem nome)'),
                         subtitle: Text(DateFormat('dd/MM/yyyy HH:mm').format(q.criadoEm)),
                         trailing:
-                            q.lido ? null : const Icon(Icons.circle, color: Colors.red, size: 10),
+                            q.lido ? null : const Icon(Icones.ponto, color: Colors.red, size: 10),
                         children: [
                           Padding(
                             padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),

@@ -3,15 +3,16 @@ import 'package:flutter/material.dart';
 /// =========================================================
 /// TOKENS DO DESIGN (redesign dez/2026)
 ///
-/// Paleta oficial: SOMENTE estas quatro cores (mais variacoes de
-/// opacidade delas). A unica excecao e o vermelho do indicador "ao
-/// vivo" (codigo universal).
+/// Paleta do prototipo "Shallom App v2": branco, azul claro e azul
+/// escuro, com fundo cinza-azulado no modo claro. A unica cor fora
+/// disso e o vermelho do indicador "ao vivo" (codigo universal).
 ///
 /// Componentes NUNCA usam hex solto -- sempre `context.cores.<token>`
 /// (ver [AppCores]). Os valores de contraste abaixo foram calculados
 /// (WCAG) e todos passam AA:
-///   claro:  textoPrimario 15.6:1 · textoSecundario (navy 68%) 5.7:1
-///           navy sobre azul claro (chip) 7.9:1
+///   claro:  texto sobre #E6EBF1 14.7:1 · secundario #4E5B6E 5.8:1
+///           (6.9:1 no branco, 6.2:1 sobre o vidro) · navy sobre azul
+///           claro (chip) 7.9:1
 ///   escuro: off-white sobre #13233D 14:1 · azul claro 7:1
 /// =========================================================
 class Paleta {
@@ -19,6 +20,10 @@ class Paleta {
   static const azulClaro = Color(0xFF9BB0C7);
   static const branco = Color(0xFFFFFFFF);
   static const offWhite = Color(0xFFF7F2DD);
+
+  // Modo claro do v2.
+  static const fundoClaro = Color(0xFFE6EBF1);
+  static const textoSecundarioClaro = Color(0xFF4E5B6E);
 
   // Camadas do modo escuro (o proprio azul escuro, um pouco mais claro).
   static const azulEscuroCamada1 = Color(0xFF13233D);
@@ -51,6 +56,13 @@ class AppCores extends ThemeExtension<AppCores> {
   final Color sobreCartaoDestaque;
   final Color sobreCartaoDestaqueSecundario;
 
+  /// Vidro fosco (tab bar flutuante, header ao rolar, sheets, pills
+  /// sobre foto): fundo translucido + blur 32 + saturacao 190%.
+  final Color vidroFundo;
+  final Color vidroBorda;
+  final Color vidroBrilho; // brilho interno no topo
+  final Color vidroSombra;
+
   const AppCores({
     required this.fundo,
     required this.superficie,
@@ -69,26 +81,34 @@ class AppCores extends ThemeExtension<AppCores> {
     required this.cartaoDestaque,
     required this.sobreCartaoDestaque,
     required this.sobreCartaoDestaqueSecundario,
+    required this.vidroFundo,
+    required this.vidroBorda,
+    required this.vidroBrilho,
+    required this.vidroSombra,
   });
 
   static final claro = AppCores(
-    fundo: Paleta.offWhite,
+    fundo: Paleta.fundoClaro,
     superficie: Paleta.branco,
     superficieElevada: Paleta.branco,
     textoPrimario: Paleta.azulEscuro,
-    textoSecundario: Paleta.azulEscuro.withValues(alpha: 0.68),
+    textoSecundario: Paleta.textoSecundarioClaro,
     destaque: Paleta.azulEscuro,
     sobreDestaque: Paleta.branco,
     destaqueSuave: Paleta.azulClaro,
     sobreDestaqueSuave: Paleta.azulEscuro,
     chipNeutro: Paleta.azulEscuro.withValues(alpha: 0.06),
     borda: Paleta.azulEscuro.withValues(alpha: 0.10),
-    abaInativa: Paleta.azulEscuro.withValues(alpha: 0.64),
+    abaInativa: Paleta.textoSecundarioClaro,
     aoVivo: Paleta.aoVivoClaro,
     esqueleto: Paleta.azulEscuro.withValues(alpha: 0.07),
     cartaoDestaque: Paleta.azulEscuro, // off-white 15.6:1 · azul claro 7.9:1
     sobreCartaoDestaque: Paleta.offWhite,
     sobreCartaoDestaqueSecundario: Paleta.azulClaro,
+    vidroFundo: Paleta.branco.withValues(alpha: 0.42),
+    vidroBorda: Paleta.branco.withValues(alpha: 0.55),
+    vidroBrilho: Paleta.branco.withValues(alpha: 0.7),
+    vidroSombra: Paleta.azulEscuro.withValues(alpha: 0.12),
   );
 
   static final escuro = AppCores(
@@ -109,6 +129,10 @@ class AppCores extends ThemeExtension<AppCores> {
     cartaoDestaque: Paleta.azulEscuroCamada2, // off-white 12.5:1 · azul claro 6.3:1
     sobreCartaoDestaque: Paleta.offWhite,
     sobreCartaoDestaqueSecundario: Paleta.azulClaro,
+    vidroFundo: Paleta.azulEscuroCamada1.withValues(alpha: 0.5),
+    vidroBorda: Paleta.branco.withValues(alpha: 0.12),
+    vidroBrilho: Paleta.branco.withValues(alpha: 0.08),
+    vidroSombra: const Color(0x59000000), // preto 35%
   );
 
   @override
@@ -136,6 +160,10 @@ class AppCores extends ThemeExtension<AppCores> {
       cartaoDestaque: l(cartaoDestaque, other.cartaoDestaque),
       sobreCartaoDestaque: l(sobreCartaoDestaque, other.sobreCartaoDestaque),
       sobreCartaoDestaqueSecundario: l(sobreCartaoDestaqueSecundario, other.sobreCartaoDestaqueSecundario),
+      vidroFundo: l(vidroFundo, other.vidroFundo),
+      vidroBorda: l(vidroBorda, other.vidroBorda),
+      vidroBrilho: l(vidroBrilho, other.vidroBrilho),
+      vidroSombra: l(vidroSombra, other.vidroSombra),
     );
   }
 }
@@ -172,6 +200,9 @@ class Raio {
 const double alvoToqueMinimo = 44;
 
 const String fonteApp = 'ClearSans';
+
+/// Fonte dos versiculos e citacoes biblicas (sempre em italico).
+const String fonteVersiculo = 'InstrumentSerif';
 
 /// Fonte de emoji do SISTEMA -- emoji e' sempre texto Unicode, nunca
 /// imagem, pra cada aparelho mostrar o proprio desenho (iPhone, Android,

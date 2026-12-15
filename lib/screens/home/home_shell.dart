@@ -7,12 +7,12 @@ import '../../providers/auth_provider.dart';
 import '../avisos/avisos_screen.dart';
 import '../calendar/calendar_screen.dart';
 import '../explorar/explorar_screen.dart';
-import '../oracao/oracao_screen.dart';
+import '../escalas/escalas_screen.dart';
 import 'inicio_screen.dart';
 
-/// Estrutura principal: tab bar inferior fixa com 5 abas, igual pra
-/// todo mundo (a navegacao separada Awake/Shallom acabou no redesign).
-/// O Perfil abre pelo avatar no header de cada aba.
+/// Estrutura principal: tab bar flutuante em vidro com 5 abas, igual
+/// pra todo mundo. O Perfil abre pelo avatar no header de cada aba.
+/// Oracao saiu da tab bar (fica num card do Explorar e no Perfil).
 class HomeShell extends ConsumerStatefulWidget {
   const HomeShell({super.key});
 
@@ -32,7 +32,7 @@ const _abas = [
   _AbaInfo(Icones.explorar, Icones.explorarAtivo, 'Explorar'),
   _AbaInfo(Icones.agenda, Icones.agendaAtivo, 'Agenda'),
   _AbaInfo(Icones.avisos, Icones.avisosAtivo, 'Avisos'),
-  _AbaInfo(Icones.oracao, Icones.oracaoAtivo, 'Oração'),
+  _AbaInfo(Icones.escalas, Icones.escalasAtivo, 'Escalas'),
 ];
 
 class _HomeShellState extends ConsumerState<HomeShell> with SingleTickerProviderStateMixin {
@@ -46,7 +46,7 @@ class _HomeShellState extends ConsumerState<HomeShell> with SingleTickerProvider
     ExplorarScreen(),
     CalendarScreen(),
     AvisosScreen(),
-    OracaoScreen(),
+    EscalasScreen(),
   ];
 
   @override
@@ -64,7 +64,7 @@ class _HomeShellState extends ConsumerState<HomeShell> with SingleTickerProvider
 
   void _mostrarTourSeNecessario() {
     if (_tourMostrado) return;
-    final perfil = ref.read(currentProfileProvider).value;
+    final perfil = ref.read(currentProfileProvider).valueOrNull;
     if (perfil == null || perfil.tourVisto) return;
     _tourMostrado = true;
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -82,7 +82,7 @@ class _HomeShellState extends ConsumerState<HomeShell> with SingleTickerProvider
           const _ItemTour(icone: Icones.explorar, texto: 'Explorar: os cultos no YouTube e suas anotações.'),
           const _ItemTour(icone: Icones.agenda, texto: 'Agenda: a programação da semana e os eventos especiais.'),
           const _ItemTour(icone: Icones.avisos, texto: 'Avisos: recados da igreja e dos seus ministérios.'),
-          const _ItemTour(icone: Icones.oracao, texto: 'Oração: pedidos de oração e testemunhos.'),
+          const _ItemTour(icone: Icones.escalas, texto: 'Escalas: onde você serve e as escalas abertas para entrar.'),
           const _ItemTour(icone: Icones.pessoa, texto: 'Toque na sua foto, no alto da tela, para abrir o seu perfil.'),
           const SizedBox(height: Espaco.xs),
           FilledButton(onPressed: () => Navigator.of(ctx).pop(), child: const Text('Começar')),
@@ -115,6 +115,8 @@ class _HomeShellState extends ConsumerState<HomeShell> with SingleTickerProvider
     if (perfilAsync.hasValue) _mostrarTourSeNecessario();
 
     return Scaffold(
+      // O conteudo passa por tras da tab bar de vidro.
+      extendBody: true,
       body: FadeTransition(
         opacity: CurvedAnimation(parent: _fade, curve: Curves.easeOut),
         child: IndexedStack(index: _indice, children: _telas),
@@ -131,27 +133,27 @@ class _BarraAbas extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = context.cores;
-    return Container(
-      decoration: BoxDecoration(
-        color: c.superficie,
-        border: Border(top: BorderSide(color: c.borda)),
-      ),
-      child: SafeArea(
-        top: false,
-        child: SizedBox(
-          height: 64,
-          child: Row(
-            children: [
-              for (var i = 0; i < _abas.length; i++)
-                Expanded(
-                  child: _ItemAba(
-                    info: _abas[i],
-                    ativo: i == indice,
-                    onTap: () => onSelecionar(i),
+    return SafeArea(
+      top: false,
+      minimum: const EdgeInsets.only(bottom: Espaco.xs),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(Espaco.sm, 0, Espaco.sm, Espaco.xxs),
+        child: Vidro(
+          raio: BorderRadius.circular(28),
+          child: SizedBox(
+            height: 64,
+            child: Row(
+              children: [
+                for (var i = 0; i < _abas.length; i++)
+                  Expanded(
+                    child: _ItemAba(
+                      info: _abas[i],
+                      ativo: i == indice,
+                      onTap: () => onSelecionar(i),
+                    ),
                   ),
-                ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

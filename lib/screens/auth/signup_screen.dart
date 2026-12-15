@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/ui/icones.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -638,7 +639,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                   subtitle: Text('${filho.idade} anos'),
                   trailing: IconButton(
                     tooltip: 'Remover',
-                    icon: const Icon(Icons.close, size: 20),
+                    icon: const Icon(Icones.fechar, size: 20),
                     onPressed: () => setState(() => _filhos.removeAt(index)),
                   ),
                 ),
@@ -646,7 +647,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
             }),
             OutlinedButton.icon(
               onPressed: _abrirDialogoAdicionarFilho,
-              icon: const Icon(Icons.add),
+              icon: const Icon(Icones.mais),
               label: const Text('Adicionar filho(a)'),
             ),
           ],
@@ -923,7 +924,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
           if (!_querSerLider)
             OutlinedButton.icon(
               onPressed: () => setState(() => _querSerLider = true),
-              icon: const Icon(Icons.add_moderator_outlined),
+              icon: const Icon(Icones.lideranca),
               label: const Text('Clique aqui se você lidera'),
             )
           else ...[

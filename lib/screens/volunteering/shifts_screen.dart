@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/ui/icones.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -75,7 +76,7 @@ class _ShiftsScreenState extends ConsumerState<ShiftsScreen> {
         actions: [
           if (!isLider)
             IconButton(
-              icon: const Icon(Icons.list_alt),
+              icon: const Icon(Icones.lista),
               tooltip: 'Minhas inscrições',
               onPressed: () => _showMySignups(context),
             ),
@@ -85,7 +86,7 @@ class _ShiftsScreenState extends ConsumerState<ShiftsScreen> {
           ? FloatingActionButton.small(
               heroTag: 'fab-escala',
               onPressed: () => context.push('/escalas/nova'),
-              child: const Icon(Icons.add),
+              child: const Icon(Icones.mais),
             )
           : null,
       body: RefreshIndicator(
@@ -153,10 +154,10 @@ class _ShiftsScreenState extends ConsumerState<ShiftsScreen> {
                           children: [
                             Icon(
                               _periodo(horario) == 'Manhã'
-                                  ? Icons.wb_sunny_outlined
+                                  ? Icones.sol
                                   : _periodo(horario) == 'Tarde'
-                                      ? Icons.wb_cloudy_outlined
-                                      : Icons.nights_stay_outlined,
+                                      ? Icones.tarde
+                                      : Icones.noite,
                               size: 16,
                               color: Theme.of(context).colorScheme.primary,
                             ),
@@ -207,7 +208,7 @@ class _ShiftsScreenState extends ConsumerState<ShiftsScreen> {
                                       const PopupMenuItem(
                                         value: 'editar',
                                         child: ListTile(
-                                          leading: Icon(Icons.edit),
+                                          leading: Icon(Icones.editar),
                                           title: Text('Editar'),
                                           contentPadding: EdgeInsets.zero,
                                         ),
@@ -215,7 +216,7 @@ class _ShiftsScreenState extends ConsumerState<ShiftsScreen> {
                                       const PopupMenuItem(
                                         value: 'inscritos',
                                         child: ListTile(
-                                          leading: Icon(Icons.groups),
+                                          leading: Icon(Icones.grupo),
                                           title: Text('Ver inscritos'),
                                           contentPadding: EdgeInsets.zero,
                                         ),
@@ -223,7 +224,7 @@ class _ShiftsScreenState extends ConsumerState<ShiftsScreen> {
                                       const PopupMenuItem(
                                         value: 'excluir',
                                         child: ListTile(
-                                          leading: Icon(Icons.delete_outline, color: Colors.red),
+                                          leading: Icon(Icones.apagar, color: Colors.red),
                                           title: Text('Excluir', style: TextStyle(color: Colors.red)),
                                           contentPadding: EdgeInsets.zero,
                                         ),
@@ -233,7 +234,7 @@ class _ShiftsScreenState extends ConsumerState<ShiftsScreen> {
                                 : jaInscrito
                                     ? OutlinedButton.icon(
                                         onPressed: null,
-                                        icon: const Icon(Icons.check, size: 16),
+                                        icon: const Icon(Icones.confirmar, size: 16),
                                         label: const Text('Inscrito'),
                                       )
                                     : FilledButton(

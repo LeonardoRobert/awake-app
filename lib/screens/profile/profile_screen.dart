@@ -73,7 +73,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   @override
   Widget build(BuildContext context) {
     final perfilAsync = ref.watch(currentProfileProvider);
-    final podePublicarAvisos = ref.watch(publicosDisponiveisProvider).value?.podePublicar ?? false;
+    final podePublicarAvisos = ref.watch(publicosDisponiveisProvider).valueOrNull?.podePublicar ?? false;
 
     return TelaTituloGrande(
       titulo: 'Perfil',

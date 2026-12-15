@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/ui/icones.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -128,7 +129,7 @@ class _EscalaServicoScreenState extends State<EscalaServicoScreen> {
                     autofocus: true,
                     decoration: const InputDecoration(
                       labelText: 'Buscar pessoa',
-                      prefixIcon: Icon(Icons.search),
+                      prefixIcon: Icon(Icones.buscar),
                     ),
                     onChanged: buscar,
                   ),
@@ -440,7 +441,7 @@ class _EscalaServicoScreenState extends State<EscalaServicoScreen> {
         showQrButton: false,
         actions: [
           IconButton(
-            icon: const Icon(Icons.copy_all_outlined),
+            icon: const Icon(Icones.copiar),
             tooltip: 'Copiar pro WhatsApp',
             onPressed: _carregando ? null : () => _copiarParaWhatsApp(context),
           ),
@@ -481,7 +482,7 @@ class _EscalaServicoScreenState extends State<EscalaServicoScreen> {
                                 subtitle:
                                     Text(posicao.nomePessoa ?? 'Ninguém escalado ainda'),
                                 trailing: IconButton(
-                                  icon: const Icon(Icons.close, size: 18),
+                                  icon: const Icon(Icones.fechar, size: 18),
                                   tooltip: 'Remover essa posição da escala',
                                   onPressed: () => _removerPosicao(ocorrencia, posicao),
                                 ),
@@ -491,8 +492,8 @@ class _EscalaServicoScreenState extends State<EscalaServicoScreen> {
                                       : Colors.grey.withOpacity(0.2),
                                   child: Icon(
                                     posicao.profileId != null
-                                        ? Icons.check
-                                        : Icons.person_outline,
+                                        ? Icones.confirmar
+                                        : Icones.pessoa,
                                     size: 18,
                                   ),
                                 ),
@@ -506,13 +507,13 @@ class _EscalaServicoScreenState extends State<EscalaServicoScreen> {
                     children: [
                       OutlinedButton.icon(
                         onPressed: () => _adicionarFuncaoLivre(ocorrencia),
-                        icon: const Icon(Icons.add),
+                        icon: const Icon(Icones.mais),
                         label: const Text('Adicionar posição'),
                       ),
                       if (widget.ministerio == 'danca')
                         OutlinedButton.icon(
                           onPressed: () => _colarListaNomes(ocorrencia),
-                          icon: const Icon(Icons.playlist_add_outlined),
+                          icon: const Icon(Icones.adicionarLista),
                           label: const Text('Colar lista de nomes'),
                         ),
                     ],
@@ -543,7 +544,7 @@ class _EscalaServicoScreenState extends State<EscalaServicoScreen> {
                       style: const TextStyle(fontWeight: FontWeight.w700)),
                 ),
                 IconButton(
-                  icon: const Icon(Icons.close, size: 18),
+                  icon: const Icon(Icones.fechar, size: 18),
                   tooltip: 'Remover essa posição da escala',
                   onPressed: () => _removerPosicao(ocorrencia, posicao),
                 ),
@@ -558,7 +559,7 @@ class _EscalaServicoScreenState extends State<EscalaServicoScreen> {
                   ? Colors.green.withOpacity(0.2)
                   : Colors.grey.withOpacity(0.2),
               child: Icon(
-                posicao.profileId != null ? Icons.check : Icons.person_outline,
+                posicao.profileId != null ? Icones.confirmar : Icones.pessoa,
                 size: 14,
               ),
             ),
@@ -573,7 +574,7 @@ class _EscalaServicoScreenState extends State<EscalaServicoScreen> {
                   ? Colors.green.withOpacity(0.2)
                   : Colors.grey.withOpacity(0.2),
               child: Icon(
-                posicao.profileId2 != null ? Icons.check : Icons.person_outline,
+                posicao.profileId2 != null ? Icones.confirmar : Icones.pessoa,
                 size: 14,
               ),
             ),

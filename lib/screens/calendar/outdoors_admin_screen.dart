@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/ui/icones.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../models/outdoor_model.dart';
 import '../../providers/outdoor_provider.dart';
@@ -103,7 +104,7 @@ class _OutdoorsAdminScreenState extends ConsumerState<OutdoorsAdminScreen> {
           _outdoorsLocais = null;
           ref.invalidate(outdoorsProvider);
         },
-        child: const Icon(Icons.add),
+        child: const Icon(Icones.mais),
       ),
       body: outdoorsAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
@@ -161,10 +162,10 @@ class _OutdoorsAdminScreenState extends ConsumerState<OutdoorsAdminScreen> {
                           children: [
                             IconButton(
                               tooltip: 'Apagar outdoor',
-                              icon: const Icon(Icons.delete_outline, color: Colors.red),
+                              icon: const Icon(Icones.apagar, color: Colors.red),
                               onPressed: () => _apagar(outdoor),
                             ),
-                            const Icon(Icons.drag_handle),
+                            const Icon(Icones.arrastar),
                           ],
                         ),
                       ),

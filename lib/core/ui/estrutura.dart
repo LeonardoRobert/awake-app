@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../providers/auth_provider.dart';
 import '../theme/app_tokens.dart';
 import 'basicos.dart';
+import 'vidro.dart';
 
 /// Avatar da pessoa logada no canto do header. Tocar abre o Perfil.
 class AvatarCabecalho extends ConsumerWidget {
@@ -11,7 +12,7 @@ class AvatarCabecalho extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final perfil = ref.watch(currentProfileProvider).value;
+    final perfil = ref.watch(currentProfileProvider).valueOrNull;
     return Semantics(
       button: true,
       label: 'Abrir perfil',
@@ -83,9 +84,13 @@ class _TelaTituloGrandeState extends State<TelaTituloGrande> {
       slivers: [
         SliverAppBar(
           pinned: true,
-          backgroundColor: c.fundo,
+          // Transparente no topo; vira vidro (com o conteudo passando
+          // desfocado por tras) quando a pessoa rola.
+          backgroundColor: Colors.transparent,
           surfaceTintColor: Colors.transparent,
+          elevation: 0,
           scrolledUnderElevation: 0,
+          flexibleSpace: FaixaVidro(visivel: _recolhido),
           toolbarHeight: 52,
           centerTitle: true,
           automaticallyImplyLeading: podeVoltar,
@@ -93,9 +98,6 @@ class _TelaTituloGrandeState extends State<TelaTituloGrande> {
             opacity: _recolhido ? 1 : 0,
             duration: const Duration(milliseconds: 160),
             child: Text(widget.titulo, style: context.textos.titleMedium),
-          ),
-          shape: Border(
-            bottom: BorderSide(color: _recolhido ? c.borda : Colors.transparent),
           ),
           actions: [
             ...widget.acoes,
@@ -125,7 +127,9 @@ class _TelaTituloGrandeState extends State<TelaTituloGrande> {
           ),
         ),
         ...widget.slivers,
-        const SliverToBoxAdapter(child: SizedBox(height: Espaco.xxl)),
+        // Respiro no fim + espaco da tab bar flutuante (o Scaffold do
+        // HomeShell usa extendBody, entao o padding de baixo ja inclui ela).
+        SliverToBoxAdapter(child: SizedBox(height: Espaco.xxl + MediaQuery.paddingOf(context).bottom)),
       ],
     );
 
@@ -134,7 +138,7 @@ class _TelaTituloGrandeState extends State<TelaTituloGrande> {
         onRefresh: widget.onRefresh!,
         color: c.textoPrimario,
         backgroundColor: c.superficie,
-        edgeOffset: 52,
+        edgeOffset: 52 + MediaQuery.paddingOf(context).top,
         child: corpo,
       );
     }
@@ -143,10 +147,7 @@ class _TelaTituloGrandeState extends State<TelaTituloGrande> {
       backgroundColor: c.fundo,
       floatingActionButton: widget.botaoFlutuante,
       bottomNavigationBar: widget.rodape,
-      body: SafeArea(
-        bottom: false,
-        child: NotificationListener<ScrollNotification>(onNotification: _aoRolar, child: corpo),
-      ),
+      body: NotificationListener<ScrollNotification>(onNotification: _aoRolar, child: corpo),
     );
   }
 }
@@ -169,8 +170,8 @@ class SliverTela extends StatelessWidget {
   }
 }
 
-/// Abre um bottom sheet padrao (canto 24 no topo, alca de arrastar,
-/// sobe junto com o teclado).
+/// Abre um bottom sheet padrao: vidro fosco, canto 24 no topo, alca de
+/// arrastar, sobe junto com o teclado.
 Future<T?> mostrarFolha<T>(
   BuildContext context, {
   required WidgetBuilder builder,
@@ -180,14 +181,39 @@ Future<T?> mostrarFolha<T>(
     context: context,
     isScrollControlled: true,
     useSafeArea: true,
+    backgroundColor: Colors.transparent,
+    elevation: 0,
+    showDragHandle: false,
     builder: (ctx) {
+      final escuro = Theme.of(ctx).brightness == Brightness.dark;
       final conteudo = Padding(
         padding: EdgeInsets.only(bottom: MediaQuery.of(ctx).viewInsets.bottom),
-        child: builder(ctx),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            // Alca de arrastar.
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: Espaco.sm),
+              child: Container(
+                width: 36,
+                height: 4,
+                decoration: BoxDecoration(
+                  color: ctx.cores.textoSecundario.withValues(alpha: 0.4),
+                  borderRadius: BorderRadius.circular(Raio.chip),
+                ),
+              ),
+            ),
+            if (telaCheia) Expanded(child: builder(ctx)) else Flexible(child: builder(ctx)),
+          ],
+        ),
       );
-      return telaCheia
-          ? SizedBox(height: MediaQuery.of(ctx).size.height * 0.9, child: conteudo)
-          : conteudo;
+      return Vidro(
+        raio: const BorderRadius.vertical(top: Radius.circular(Raio.sheet)),
+        // Sheet tem formulario: um pouco mais opaco pra ler bem, sem
+        // virar branco chapado.
+        opacidade: escuro ? 0.78 : 0.72,
+        child: telaCheia ? SizedBox(height: MediaQuery.of(ctx).size.height * 0.9, child: conteudo) : conteudo,
+      );
     },
   );
 }

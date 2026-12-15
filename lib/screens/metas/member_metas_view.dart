@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/ui/icones.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/theme/app_theme.dart';
 import '../../models/meta_mensal_model.dart';
@@ -102,8 +103,8 @@ class _ChecklistCard extends StatelessWidget {
                 children: [
                   Icon(
                     meta.mesCumprido
-                        ? Icons.emoji_events
-                        : Icons.hourglass_bottom,
+                        ? Icones.trofeuAtivo
+                        : Icones.ampulheta,
                     color: meta.mesCumprido
                         ? Colors.green.shade700
                         : AwakeColors.navy,
@@ -145,7 +146,7 @@ class _ItemMeta extends StatelessWidget {
     return Row(
       children: [
         Icon(
-          ok ? Icons.check_circle : Icons.radio_button_unchecked,
+          ok ? Icones.sucesso : Icones.circuloVazio,
           color: ok ? Colors.green : Colors.grey,
         ),
         const SizedBox(width: 12),
@@ -188,7 +189,7 @@ class _TrophyGallery extends StatelessWidget {
               backgroundColor:
                   conquistado ? AwakeColors.yellow : Colors.grey.shade300,
               child: Icon(
-                Icons.emoji_events,
+                Icones.trofeuAtivo,
                 color: conquistado ? AwakeColors.navy : Colors.grey.shade500,
                 size: 30,
               ),

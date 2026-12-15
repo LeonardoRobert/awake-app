@@ -46,7 +46,7 @@ class EventDetailScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final eventsAsync = ref.watch(upcomingEventsProvider);
-    final profile = ref.watch(currentProfileProvider).value;
+    final profile = ref.watch(currentProfileProvider).valueOrNull;
 
     // Editar/excluir: admin, ou lider do MINISTERIO DAQUELE EVENTO
     // (mesma regra do banco: pode_gerenciar_evento).
@@ -69,7 +69,7 @@ class EventDetailScreen extends ConsumerWidget {
                 .map((m) => m.ministerio)
                 .toList();
 
-    final event = eventsAsync.value?.where((e) => e.id == eventId).firstOrNull;
+    final event = eventsAsync.valueOrNull?.where((e) => e.id == eventId).firstOrNull;
     final dataExibida = event == null ? null : (occurrenceDate ?? _proximaOcorrencia(event));
 
     return Scaffold(

@@ -23,6 +23,8 @@ class Icones {
   static const IconData avisosAtivo = IconData(0xe324, fontFamily: _preenchido);
   static const IconData oracao = IconData(0xecc8, fontFamily: _regular);
   static const IconData oracaoAtivo = IconData(0xecc8, fontFamily: _preenchido);
+  static const IconData escalas = IconData(0xe712, fontFamily: _regular);
+  static const IconData escalasAtivo = IconData(0xe712, fontFamily: _preenchido);
 
   // Acoes
   static const IconData compartilhar = IconData(0xeaf0, fontFamily: _regular);
@@ -94,4 +96,35 @@ class Icones {
   static const IconData comentario = IconData(0xe168, fontFamily: _regular);
   static const IconData comentariosOff = IconData(0xe16a, fontFamily: _regular);
   static const IconData link = IconData(0xe2e2, fontFamily: _regular);
+
+  // Telas antigas (trocados do Material em dez/2026)
+  static const IconData sucesso = IconData(0xe184, fontFamily: _preenchido);
+  static const IconData circuloVazio = IconData(0xe18a, fontFamily: _regular);
+  static const IconData ponto = IconData(0xe18a, fontFamily: _preenchido);
+  static const IconData pdf = IconData(0xe702, fontFamily: _regular);
+  static const IconData pessoaRemover = IconData(0xe4ce, fontFamily: _regular);
+  static const IconData trofeuAtivo = IconData(0xe67e, fontFamily: _preenchido);
+  static const IconData trofeu = IconData(0xe67e, fontFamily: _regular);
+  static const IconData copiar = IconData(0xe1ca, fontFamily: _regular);
+  static const IconData adicionarFoto = IconData(0xe2cc, fontFamily: _regular);
+  static const IconData sol = IconData(0xe472, fontFamily: _regular);
+  static const IconData tarde = IconData(0xe540, fontFamily: _regular);
+  static const IconData noite = IconData(0xe58e, fontFamily: _regular);
+  static const IconData alerta = IconData(0xe4e0, fontFamily: _regular);
+  static const IconData olho = IconData(0xe220, fontFamily: _regular);
+  static const IconData olhoFechado = IconData(0xe224, fontFamily: _regular);
+  static const IconData tabela = IconData(0xe476, fontFamily: _regular);
+  static const IconData sincronizar = IconData(0xe094, fontFamily: _regular);
+  static const IconData atualizar = IconData(0xe036, fontFamily: _regular);
+  static const IconData menos = IconData(0xe32a, fontFamily: _regular);
+  static const IconData adicionarLista = IconData(0xe2f8, fontFamily: _regular);
+  static const IconData telefone = IconData(0xe3b8, fontFamily: _regular);
+  static const IconData ampulheta = IconData(0xe2b2, fontFamily: _regular);
+  static const IconData facebook = IconData(0xe226, fontFamily: _regular);
+  static const IconData erro = IconData(0xe4e2, fontFamily: _regular);
+  static const IconData email = IconData(0xe218, fontFamily: _regular);
+  static const IconData arrastar = IconData(0xeae2, fontFamily: _regular);
+  static const IconData cartao = IconData(0xe1d2, fontFamily: _regular);
+  static const IconData aniversario = IconData(0xe780, fontFamily: _regular);
+  static const IconData lideranca = IconData(0xe706, fontFamily: _regular);
 }

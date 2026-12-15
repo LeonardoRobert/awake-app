@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/ui/icones.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import '../../core/erro_amigavel.dart';
@@ -109,7 +110,7 @@ class MeuPerfilScreen extends ConsumerWidget {
                     child: Text(profile.nome, style: Theme.of(context).textTheme.titleLarge),
                   ),
                   IconButton(
-                    icon: const Icon(Icons.edit_outlined),
+                    icon: const Icon(Icones.editar),
                     tooltip: 'Editar perfil',
                     onPressed: () => Navigator.of(context).push(
                       MaterialPageRoute(builder: (_) => EditarPerfilScreen(perfil: profile)),
@@ -120,7 +121,7 @@ class MeuPerfilScreen extends ConsumerWidget {
               const SizedBox(height: 20),
               ListTile(
                 contentPadding: EdgeInsets.zero,
-                leading: const Icon(Icons.cake_outlined),
+                leading: const Icon(Icones.aniversario),
                 title: const Text('Data de nascimento'),
                 subtitle: Text(
                   profile.dataNascimento != null
@@ -130,25 +131,25 @@ class MeuPerfilScreen extends ConsumerWidget {
               ),
               ListTile(
                 contentPadding: EdgeInsets.zero,
-                leading: const Icon(Icons.email_outlined),
+                leading: const Icon(Icones.email),
                 title: const Text('E-mail'),
                 subtitle: Text(email ?? 'Não informado'),
               ),
               ListTile(
                 contentPadding: EdgeInsets.zero,
-                leading: const Icon(Icons.phone_outlined),
+                leading: const Icon(Icones.telefone),
                 title: const Text('Celular'),
                 subtitle: Text(profile.telefone ?? 'Não informado'),
               ),
               ListTile(
                 contentPadding: EdgeInsets.zero,
-                leading: const Icon(Icons.home_outlined),
+                leading: const Icon(Icones.inicio),
                 title: const Text('Endereço'),
                 subtitle: Text(profile.endereco ?? 'Não informado'),
               ),
               ListTile(
                 contentPadding: EdgeInsets.zero,
-                leading: const Icon(Icons.volunteer_activism_outlined),
+                leading: const Icon(Icones.servir),
                 title: const Text('Ministério(s)'),
                 subtitle: Text(
                   profile.ministerios.isEmpty
@@ -163,7 +164,7 @@ class MeuPerfilScreen extends ConsumerWidget {
               if (profile.pertenceAwake)
                 ListTile(
                   contentPadding: EdgeInsets.zero,
-                  leading: const Icon(Icons.groups_outlined),
+                  leading: const Icon(Icones.grupo),
                   title: const Text('Grupo'),
                   subtitle: Text(profile.categoria?.label ?? 'Não definido'),
                 ),
@@ -174,7 +175,7 @@ class MeuPerfilScreen extends ConsumerWidget {
                   final nomeGrupo = encontrados.isEmpty ? null : encontrados.first.nome;
                   return ListTile(
                     contentPadding: EdgeInsets.zero,
-                    leading: const Icon(Icons.favorite_outline),
+                    leading: const Icon(Icones.contribua),
                     title: const Text('Grupo de casais'),
                     subtitle: Text(profile.grupoCasais == null
                         ? 'Ainda não tenho grupo'
@@ -187,7 +188,7 @@ class MeuPerfilScreen extends ConsumerWidget {
               OutlinedButton.icon(
                 style: OutlinedButton.styleFrom(foregroundColor: Colors.red),
                 onPressed: () => _confirmarEApagarConta(context, ref),
-                icon: const Icon(Icons.delete_forever_outlined),
+                icon: const Icon(Icones.apagar),
                 label: const Text('Apagar minha conta'),
               ),
             ],
