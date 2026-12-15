@@ -37,17 +37,29 @@ class _AuthChangeNotifier extends ChangeNotifier {
   }
 }
 
+/// true quando o app (versao web) foi aberto pelo link de "Esqueci minha
+/// senha". Definido em main.dart ANTES do Supabase ler e limpar o link.
+/// Enquanto for true, a pessoa fica na tela "Nova senha" -- nao depende
+/// de evento nenhum (o evento passwordRecovery chegava antes da
+/// navegacao estar pronta e era atropelado pela rota inicial).
+bool recuperacaoSenhaPendente = false;
+
 final routerProvider = Provider<GoRouter>((ref) {
   final authNotifier = _AuthChangeNotifier(ref);
 
   return GoRouter(
-    initialLocation: '/',
+    initialLocation: recuperacaoSenhaPendente ? '/redefinir-senha' : '/',
     refreshListenable: authNotifier,
     redirect: (context, state) {
       // Volta do link de e-mail (fluxo implicito): o "#access_token=..."
       // nao e' rota. O Supabase ja leu a sessao dele; o evento
       // passwordRecovery (main.dart) leva pra /redefinir-senha.
-      if (state.uri.toString().contains('access_token=')) return '/';
+      if (state.uri.toString().contains('access_token=')) {
+        return recuperacaoSenhaPendente ? '/redefinir-senha' : '/';
+      }
+      if (recuperacaoSenhaPendente && state.matchedLocation != '/redefinir-senha') {
+        return '/redefinir-senha';
+      }
 
       final session = ref.read(authStateProvider).value?.session;
       final isLoggedIn = session != null;

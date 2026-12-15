@@ -184,6 +184,9 @@ Future<T?> mostrarFolha<T>(
     backgroundColor: Colors.transparent,
     elevation: 0,
     showDragHandle: false,
+    // Camada atras da sheet mais leve que o padrao (40%): com a padrao o
+    // vidro branco do modo claro ficava cinza, sem cara de vidro.
+    barrierColor: Paleta.azulEscuro.withValues(alpha: 0.18),
     builder: (ctx) {
       final escuro = Theme.of(ctx).brightness == Brightness.dark;
       final conteudo = Padding(
@@ -213,6 +216,53 @@ Future<T?> mostrarFolha<T>(
         // virar branco chapado.
         opacidade: escuro ? 0.78 : 0.72,
         child: telaCheia ? SizedBox(height: MediaQuery.of(ctx).size.height * 0.9, child: conteudo) : conteudo,
+      );
+    },
+  );
+}
+
+/// Mesmo vidro das sheets do redesign, pras telas antigas que chamavam
+/// showModalBottomSheet direto: troca so o nome da funcao, o conteudo
+/// de cada sheet fica igual. [shape] e' aceito por compatibilidade e
+/// ignorado (o canto vem do kit: 24 no topo).
+Future<T?> mostrarSheetVidro<T>({
+  required BuildContext context,
+  required WidgetBuilder builder,
+  bool isScrollControlled = false,
+  ShapeBorder? shape,
+}) {
+  return showModalBottomSheet<T>(
+    context: context,
+    isScrollControlled: isScrollControlled,
+    useSafeArea: true,
+    backgroundColor: Colors.transparent,
+    elevation: 0,
+    showDragHandle: false,
+    // Camada atras da sheet mais leve que o padrao (40%): com a padrao o
+    // vidro branco do modo claro ficava cinza, sem cara de vidro.
+    barrierColor: Paleta.azulEscuro.withValues(alpha: 0.18),
+    builder: (ctx) {
+      final escuro = Theme.of(ctx).brightness == Brightness.dark;
+      return Vidro(
+        raio: const BorderRadius.vertical(top: Radius.circular(Raio.sheet)),
+        opacidade: escuro ? 0.78 : 0.72,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: Espaco.sm),
+              child: Container(
+                width: 36,
+                height: 4,
+                decoration: BoxDecoration(
+                  color: ctx.cores.textoSecundario.withValues(alpha: 0.4),
+                  borderRadius: BorderRadius.circular(Raio.chip),
+                ),
+              ),
+            ),
+            Flexible(child: builder(ctx)),
+          ],
+        ),
       );
     },
   );

@@ -314,7 +314,7 @@ class _EditarPerfilScreenState extends ConsumerState<EditarPerfilScreen> {
               const SizedBox(height: 16),
               Consumer(
                 builder: (context, ref, _) {
-                  final grupos = ref.watch(gruposCasaisAtivosProvider).value ?? [];
+                  final grupos = ref.watch(gruposCasaisAtivosProvider).valueOrNull ?? [];
                   return DropdownButtonFormField<String?>(
                     value: _grupoCasais,
                     decoration: const InputDecoration(labelText: 'Grupo de casais'),

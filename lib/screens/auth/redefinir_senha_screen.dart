@@ -3,6 +3,7 @@ import '../../core/ui/icones.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/erro_amigavel.dart';
+import '../../core/router.dart' show recuperacaoSenhaPendente;
 import '../../providers/auth_provider.dart';
 
 /// Tela aberta quando a pessoa clica no link de recuperacao de senha
@@ -33,6 +34,8 @@ class _RedefinirSenhaScreenState extends ConsumerState<RedefinirSenhaScreen> {
 
     try {
       await ref.read(authServiceProvider).updatePassword(_senhaController.text);
+      // Senha nova salva: libera o resto do app.
+      recuperacaoSenhaPendente = false;
       setState(() => _sucesso = true);
     } catch (e) {
       setState(() => _erro = 'Não foi possível salvar a nova senha: ${mensagemDeErroAmigavel(e)}');

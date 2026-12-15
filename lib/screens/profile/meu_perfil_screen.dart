@@ -170,7 +170,7 @@ class MeuPerfilScreen extends ConsumerWidget {
                 ),
               if (profile.estadoCivil == EstadoCivil.casado && !profile.pertenceAwake)
                 Builder(builder: (context) {
-                  final grupos = ref.watch(gruposCasaisAtivosProvider).value ?? [];
+                  final grupos = ref.watch(gruposCasaisAtivosProvider).valueOrNull ?? [];
                   final encontrados = grupos.where((g) => g.slug == profile.grupoCasais);
                   final nomeGrupo = encontrados.isEmpty ? null : encontrados.first.nome;
                   return ListTile(

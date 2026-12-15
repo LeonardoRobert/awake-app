@@ -16,6 +16,14 @@ import 'services/supabase_service.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
+  // Link de "Esqueci minha senha": precisa ser lido ANTES do Supabase,
+  // que consome o "#access_token=...&type=recovery" e limpa o endereco.
+  if (kIsWeb) {
+    final base = Uri.base;
+    recuperacaoSenhaPendente =
+        base.fragment.contains('type=recovery') || base.queryParameters['type'] == 'recovery';
+  }
+
   await SupabaseService.initialize();
   await NotificationService.initialize();
   await initializeDateFormatting('pt_BR', null);

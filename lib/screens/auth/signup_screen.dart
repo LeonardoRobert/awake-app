@@ -700,7 +700,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
             Consumer(
               builder: (context, ref, _) {
                 final gruposAsync = ref.watch(gruposCasaisAtivosProvider);
-                final grupos = gruposAsync.value ?? [];
+                final grupos = gruposAsync.valueOrNull ?? [];
                 return DropdownButtonFormField<String?>(
                   value: _grupoCasais,
                   decoration: const InputDecoration(labelText: 'Grupo'),
@@ -935,7 +935,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
             const SizedBox(height: 8),
             Consumer(
               builder: (context, ref, _) {
-                final gruposCasais = ref.watch(gruposCasaisAtivosProvider).value ?? [];
+                final gruposCasais = ref.watch(gruposCasaisAtivosProvider).valueOrNull ?? [];
                 final opcoes = [
                   ..._todosMinisteriosLideranca,
                   ...gruposCasais.map((g) => (g.ministerio, g.nome)),

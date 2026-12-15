@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../core/ui/icones.dart';
+import '../core/ui/estrutura.dart' show mostrarSheetVidro;
 import '../models/event_model.dart';
 import '../models/profile_model.dart';
 import '../screens/calendar/escala_grade_screen.dart';
@@ -26,7 +27,7 @@ Future<void> abrirFluxoEscala(
   if (ministeriosServico.length == 1) {
     ministerio = ministeriosServico.first;
   } else {
-    final escolhido = await showModalBottomSheet<String>(
+    final escolhido = await mostrarSheetVidro<String>(
       context: context,
       builder: (dialogContext) => SafeArea(
         child: Column(
@@ -51,7 +52,7 @@ Future<void> abrirFluxoEscala(
 
   if (!context.mounted) return;
 
-  final tipo = await showModalBottomSheet<String>(
+  final tipo = await mostrarSheetVidro<String>(
     context: context,
     builder: (dialogContext) => SafeArea(
       child: Column(

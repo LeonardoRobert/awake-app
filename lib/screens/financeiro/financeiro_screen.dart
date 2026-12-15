@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../core/ui/icones.dart';
+import '../../core/ui/estrutura.dart' show mostrarSheetVidro;
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
@@ -135,7 +136,7 @@ class _FinanceiroScreenState extends ConsumerState<FinanceiroScreen> {
   // Fluxo Pix: Dizimo ou Oferta -> valor -> QR Code dinamico
   // ---------------------------------------------------------
   void _abrirEscolhaPix(BuildContext context) {
-    showModalBottomSheet(
+    mostrarSheetVidro(
       context: context,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
@@ -202,7 +203,7 @@ class _FinanceiroScreenState extends ConsumerState<FinanceiroScreen> {
     );
     var salvarComoFixo = ehDizimo;
 
-    final valorConfirmado = await showModalBottomSheet<double>(
+    final valorConfirmado = await mostrarSheetVidro<double>(
       context: context,
       isScrollControlled: true,
       shape: const RoundedRectangleBorder(
@@ -286,7 +287,7 @@ class _FinanceiroScreenState extends ConsumerState<FinanceiroScreen> {
     final codigo = gerarCodigoPixComValor(valor);
     final formatoMoeda = NumberFormat.currency(locale: 'pt_BR', symbol: 'R\$');
 
-    showModalBottomSheet(
+    mostrarSheetVidro(
       context: context,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
@@ -346,7 +347,7 @@ class _FinanceiroScreenState extends ConsumerState<FinanceiroScreen> {
   }
 
   void _abrirMenuCartao(BuildContext context) {
-    showModalBottomSheet(
+    mostrarSheetVidro(
       context: context,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
